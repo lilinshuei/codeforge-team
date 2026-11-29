@@ -1,0 +1,56 @@
+{
+  "schema": "codeforge.efficiency-profile/v1",
+  "version": "1.0.0",
+  "milestone": "M3",
+  "description": "M3 Token 与上下文效率口径：检索命中 + 阶段强制关键文件；关键文件漏检计入缺陷，不计作节省。",
+  "baseline": {
+    "mode": "full-corpus-per-node",
+    "source": "specs/context-index.v1.json",
+    "bytes_per_token": 4,
+    "m2_stage_baseline_tokens": {
+      "plan": 30000,
+      "build": 50000,
+      "gate": 25000,
+      "review": 20000,
+      "deliver": 20000
+    }
+  },
+  "mandatory_by_stage": {
+    "plan": [
+      "specs/task-card-v2.schema.json",
+      "protocol/INTAKE.md"
+    ],
+    "build": [
+      "specs/concurrency-policy.v2.json",
+      "tools/scheduler.mjs"
+    ],
+    "gate": [
+      "specs/quality-gate-policy.v1.json",
+      "tools/quality-gate.mjs"
+    ],
+    "review": [
+      "protocol/HANDOFF.md"
+    ],
+    "deliver": [
+      "specs/handoff.schema.json",
+      "tools/checkpoint.mjs"
+    ]
+  },
+  "limits": {
+    "search_hits": 5,
+    "shrink_hits": 3,
+    "max_selected_files": 10,
+    "node_overhead_tokens": 500
+  },
+  "thresholds": {
+    "min_saved_pct": 40,
+    "critical_file_misses": 0
+  },
+  "rules": [
+    "强制关键文件不参与相关性淘汰",
+    "检索命中必须带路径与来源分数",
+    "关键文件漏检时整次节省判定为失败",
+    "预算达到 85% 时检索上限收缩到 3",
+    "预算达到 100% 时停止新增 Agent，不用节省指标换门禁降档"
+  ]
+}

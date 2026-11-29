@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codeforge.local/specs/m4/context-cost-record.schema.json",
+  "title": "CodeForge context cost record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "record_id", "recorded_at", "task_id", "role_id", "pack_id", "retrieval_id", "retrieval_reused", "classification", "index", "context", "usage", "provenance"],
+  "properties": {
+    "schema": { "const": "codeforge.context-cost-record/v1" },
+    "record_id": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "recorded_at": { "type": "string", "format": "date-time" },
+    "task_id": { "type": "string" },
+    "role_id": { "type": "string" },
+    "pack_id": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "retrieval_id": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "retrieval_reused": { "type": "boolean" },
+    "classification": { "enum": ["local", "synthetic"] },
+    "index": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "file_count", "total_bytes"],
+      "properties": {
+        "path": { "type": "string" },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "file_count": { "type": "integer", "minimum": 0 },
+        "total_bytes": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["selected_chunks", "included_bytes", "baseline_tokens_estimate", "selected_tokens_estimate", "saved_pct_estimate", "mandatory_missing"],
+      "properties": {
+        "selected_chunks": { "type": "integer", "minimum": 0 },
+        "included_bytes": { "type": "integer", "minimum": 0 },
+        "baseline_tokens_estimate": { "type": "integer", "minimum": 0 },
+        "selected_tokens_estimate": { "type": "integer", "minimum": 0 },
+        "saved_pct_estimate": { "type": "number", "minimum": 0, "maximum": 100 },
+        "mandatory_missing": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "usage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "total_tokens", "cost_usd", "latency_ms", "retries", "human_interventions", "source"],
+      "properties": {
+        "status": { "const": "unavailable" },
+        "total_tokens": { "type": "null" },
+        "cost_usd": { "type": "null" },
+        "latency_ms": { "type": "null" },
+        "retries": { "type": "null" },
+        "human_interventions": { "type": "null" },
+        "source": { "type": "null" }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pack_path", "pack_sha256", "policy_path", "policy_sha256"],
+      "properties": {
+        "pack_path": { "type": "string" },
+        "pack_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "policy_path": { "type": "string" },
+        "policy_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      }
+    }
+  }
+}

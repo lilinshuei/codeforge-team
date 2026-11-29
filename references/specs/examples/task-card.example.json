@@ -1,0 +1,130 @@
+{
+  "schema": "codeforge.task-card/v2",
+  "task_id": "CF-2026-001",
+  "title": "跨端小说阅读器 MVP",
+  "requester": "产品负责人",
+  "objective": "交付一个可运行的跨端小说阅读器 MVP，覆盖书库、阅读、书架与基础同步，并通过计划、构建、测试、安全和交付五道门禁。",
+  "scope": {
+    "in": [
+      "书库浏览与搜索",
+      "阅读器正文渲染与章节切换",
+      "书架与阅读进度",
+      "本地书源导入",
+      "基础跨端适配（Web / 移动端）"
+    ],
+    "out": [
+      "付费订阅与结算",
+      "社区评论与用户生成内容",
+      "云端多端实时同步",
+      "版权内容分发"
+    ]
+  },
+  "tier": "full",
+  "tier_score": 14,
+  "dimensions": {
+    "scope": 3,
+    "parallelism": 3,
+    "deliverable": 3,
+    "risk": 3,
+    "ambiguity": 1,
+    "verification": 1
+  },
+  "deliverables": [
+    "需求与验收清单",
+    "产品方案与信息架构",
+    "架构决策记录",
+    "可运行的前端与后端代码",
+    "自动化测试与测试报告",
+    "安全与性能检查报告",
+    "上线清单与回滚预案"
+  ],
+  "acceptance": [
+    "本地启动命令可在干净环境跑通",
+    "书库、阅读、书架三条主链路可演示",
+    "关键路径有自动化测试并通过",
+    "无高危安全漏洞，或已有书面豁免",
+    "交付包包含变更清单、证据与回滚说明"
+  ],
+  "constraints": [
+    "MVP 周期不超过 6 周",
+    "不引入付费第三方服务",
+    "移动端首屏可交互时间不超过 3 秒",
+    "所有外部依赖必须有降级方案"
+  ],
+  "risks": [
+    "跨端渲染差异导致阅读排版不一致",
+    "书源格式不统一导致解析失败",
+    "同步范围不清晰导致范围蔓延",
+    "样本内容版权未确认"
+  ],
+  "deadline": "2026-12-31",
+  "routing": {
+    "lead": "codeforge-team-lead",
+    "groups": [
+      "product-planning",
+      "engineering",
+      "quality-security",
+      "experience-delivery"
+    ],
+    "agents": [
+      "requirement-analyst",
+      "product-manager",
+      "solution-architect",
+      "interaction-designer",
+      "frontend-engineer",
+      "backend-engineer",
+      "qa-engineer",
+      "security-code-auditor",
+      "delivery-manager"
+    ]
+  },
+  "permissions": {
+    "allowed": [
+      "filesystem.read",
+      "filesystem.write",
+      "terminal",
+      "git",
+      "browser",
+      "network",
+      "database.read",
+      "database.write",
+      "ci",
+      "deployment.staging"
+    ],
+    "denied": [
+      "secret.read",
+      "secret.write",
+      "database.admin",
+      "filesystem.bulk_delete"
+    ],
+    "requires_approval": [
+      "database.migration",
+      "deployment.production",
+      "script.unknown"
+    ]
+  },
+  "evidence_required": [
+    "任务卡与编队广播",
+    "需求/PRD/架构/交互文档",
+    "构建日志",
+    "测试报告",
+    "安全与性能报告",
+    "变更文件清单",
+    "上线清单与回滚预案"
+  ],
+  "gates": [
+    "plan",
+    "build",
+    "test",
+    "security",
+    "deliver"
+  ],
+  "approval": {
+    "required": true,
+    "approver": "codeforge-team-lead",
+    "status": "pending"
+  },
+  "status": "planned",
+  "created_at": "2026-11-23",
+  "updated_at": "2026-11-23"
+}

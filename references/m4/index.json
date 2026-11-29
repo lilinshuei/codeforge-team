@@ -1,0 +1,289 @@
+{
+  "schema": "codeforge.synced-m4-specs/v1",
+  "generated_at": "2026-11-10T12:00:00.000Z",
+  "source": "specs/",
+  "target": "adapters/qoder/skills/codeforge-team/references/m4/",
+  "stage": "M4",
+  "package_version": "3.0.0",
+  "files": [
+    {
+      "path": "agent-registry.v2.json",
+      "bytes": 31365,
+      "sha256": "e58614002c556ec7f37ec5b396f1ed2d1d1e45a1fed62a30c74f2d1a19c3cdc2"
+    },
+    {
+      "path": "model-routing.v3.json",
+      "bytes": 12090,
+      "sha256": "99a49168de129021a277eb9c2880afc4241761e4a9dab7c82a71eb30c18f5180"
+    },
+    {
+      "path": "m4/agent-spec.v2.schema.json",
+      "bytes": 7087,
+      "sha256": "5b8b8f166b230997c0a58152faada4f9db277d0ef7955a0f95c2292a07dadb20"
+    },
+    {
+      "path": "m4/agent-registry.v2.schema.json",
+      "bytes": 4633,
+      "sha256": "a1b9707c102695dbc8683c91e1f71090b8fd88aca84764ebb9d7197924e73b58"
+    },
+    {
+      "path": "m4/host-request.schema.json",
+      "bytes": 3268,
+      "sha256": "82ad65053caeaa290b3f9a712f2d192e8f27279041865e1bc1f76eeb81f8a1e4"
+    },
+    {
+      "path": "m4/host-response.schema.json",
+      "bytes": 4069,
+      "sha256": "d4f1052837010995c0269c24c80ea50615490b6c96fb1e2c618c78a4c6a13a76"
+    },
+    {
+      "path": "m4/usage-record.schema.json",
+      "bytes": 2735,
+      "sha256": "fb9fda48f7127b3f7bcf59dc91bb928a7c7fd98b30acd82731af22f5599a465a"
+    },
+    {
+      "path": "m4/organization-memory.schema.json",
+      "bytes": 4526,
+      "sha256": "57afdc06e506cd544d726d061cfcac0a81160c70f8645f6c216c1cd1c95d252a"
+    },
+    {
+      "path": "m4/registry-runtime.schema.json",
+      "bytes": 9762,
+      "sha256": "9a7a4df6652f76550087ff4d9e72f2fa302f60d3dd1ff2c5e169c4b824a0945f"
+    },
+    {
+      "path": "m4/sandbox-policy.v3.json",
+      "bytes": 4780,
+      "sha256": "4ebd8bc1d106b7993e87932aa5cc647d310dfdf0041aa88c99be0bb46bb1186b"
+    },
+    {
+      "path": "m4/evaluator-policy.v2.json",
+      "bytes": 3425,
+      "sha256": "549185e65aba0463e0a57e3a62b2ac5d52d75408e6a400c5193ecc40720fc2ea"
+    },
+    {
+      "path": "m4/spec-manifest.json",
+      "bytes": 13376,
+      "sha256": "90a1188ddcde58d649188d3e1d62ccb02a234b93b0d9c46fbb748665af39e249"
+    },
+    {
+      "path": "m4/qoder-runtime.md",
+      "bytes": 2750,
+      "sha256": "44579e4b867e6ebc754de35249853388829ed00d9e8483c827fe3d0df8d7676a"
+    },
+    {
+      "path": "m4/agents/accessibility-reviewer.spec.json",
+      "bytes": 2559,
+      "sha256": "6739cd83c018f23da967017d6987b56f118a2298b013dfc90dfc5d6312db5c36"
+    },
+    {
+      "path": "m4/agents/agile-coach.spec.json",
+      "bytes": 2404,
+      "sha256": "3104d283d47e31e8446cba498d8fceae9a24b5b18d0f17a830f7d6cb1c772c9f"
+    },
+    {
+      "path": "m4/agents/api-integrator.spec.json",
+      "bytes": 2526,
+      "sha256": "4e46d988e3a5f931c568ad7ef21389b43d3c877039b804b8ca56cd36a8aab59e"
+    },
+    {
+      "path": "m4/agents/backend-engineer.spec.json",
+      "bytes": 2474,
+      "sha256": "68d769517046a11b98bc3f69064eb6d10981b43a10779aa0706140f49cb0960a"
+    },
+    {
+      "path": "m4/agents/code-reviewer.spec.json",
+      "bytes": 2395,
+      "sha256": "aadc17322556611bf914146f10323d4fccf2fea7e182e83dffce1a76c4c03570"
+    },
+    {
+      "path": "m4/agents/creative-motion-engineer.spec.json",
+      "bytes": 2478,
+      "sha256": "1ca4e4152f9b967e9d2ec1d5a551ee5ec39008cabd9423b9f52f80cdac2e7d30"
+    },
+    {
+      "path": "m4/agents/crossplatform-engineer.spec.json",
+      "bytes": 2527,
+      "sha256": "11b465b865fbd24c703057d250eeaceacf9197624b95278953bcbda9611fac30"
+    },
+    {
+      "path": "m4/agents/customer-success-engineer.spec.json",
+      "bytes": 2435,
+      "sha256": "4a31108f07be2765f106cec390331d5ee4674a066729f590970e6def04624666"
+    },
+    {
+      "path": "m4/agents/data-viz-engineer.spec.json",
+      "bytes": 2441,
+      "sha256": "fc27ba4f5c3e6cef43865f896d276b52e2aa7527fb560b1884d7e517975e7df2"
+    },
+    {
+      "path": "m4/agents/database-engineer.spec.json",
+      "bytes": 2485,
+      "sha256": "a02d2c4e364c09819123d363c99c0f9a0386f85faf66f1607665202cf40d2f5c"
+    },
+    {
+      "path": "m4/agents/delivery-manager.spec.json",
+      "bytes": 2427,
+      "sha256": "3667f303dbcda87cf7093f5620bc9d0a4fdc12341d1bf6669c4f0c31c5219de0"
+    },
+    {
+      "path": "m4/agents/frontend-engineer.spec.json",
+      "bytes": 2436,
+      "sha256": "3e057fac0656fdb6790f37c4023533f2715191d88a77bcd6b6e4d9aca7afe297"
+    },
+    {
+      "path": "m4/agents/fullstack-prototyper.spec.json",
+      "bytes": 2482,
+      "sha256": "3bfa9f011d00556ed893623596019871a511a1957ae94b2442aa3b97177af2a4"
+    },
+    {
+      "path": "m4/agents/interaction-designer.spec.json",
+      "bytes": 2414,
+      "sha256": "85361b025086af5551f4066e9d80f6847b1c4bcd760c692059e575787529770f"
+    },
+    {
+      "path": "m4/agents/market-researcher.spec.json",
+      "bytes": 2466,
+      "sha256": "3dbf1e98bcaa029ee7237458505e6b50b2e57849eab911c7be02e0f3a24450cf"
+    },
+    {
+      "path": "m4/agents/monetization-strategist.spec.json",
+      "bytes": 2401,
+      "sha256": "98902150d3f75cb6142172d62b3f2da9c2fd10bd2591f98b1b169807229be7aa"
+    },
+    {
+      "path": "m4/agents/performance-engineer.spec.json",
+      "bytes": 2487,
+      "sha256": "c34416b6187c8a577f88e402f1f6ac4c61a817c3381121b46339b23006263e6f"
+    },
+    {
+      "path": "m4/agents/presentation-designer.spec.json",
+      "bytes": 2432,
+      "sha256": "0cfa479b632b7cdb6987a37b5528f259312facff2125f2cca41401a00e76d344"
+    },
+    {
+      "path": "m4/agents/product-analyst.spec.json",
+      "bytes": 2376,
+      "sha256": "9d04835fdb37522cb3ca5e742c5e5a7fc8f4594c0bde78a4323abaa6a504c1f2"
+    },
+    {
+      "path": "m4/agents/qa-engineer.spec.json",
+      "bytes": 2406,
+      "sha256": "ea68bd60951f80d3b19623fcb71391518a2f207c64199374cfa4a5022f92600d"
+    },
+    {
+      "path": "m4/agents/refactoring-engineer.spec.json",
+      "bytes": 2447,
+      "sha256": "0205522a19e8aa4070330b5ad89f3f6860d08dd22f3ce282a76bd097cd3a745f"
+    },
+    {
+      "path": "m4/agents/release-gatekeeper.spec.json",
+      "bytes": 2437,
+      "sha256": "c829d5511b0acccf22bd1e8e6382a6e02a9b4b1a592299610759ffb9544267f1"
+    },
+    {
+      "path": "m4/agents/security-code-auditor.spec.json",
+      "bytes": 2485,
+      "sha256": "253411ed23b7f008398c1833b2b109667fe1ee44550b739ffaffcddf572d10ab"
+    },
+    {
+      "path": "m4/agents/seo-growth-engineer.spec.json",
+      "bytes": 2459,
+      "sha256": "1ff5daaeebc0165fcff7db14fe2723b5ca476116dc265dd8c2a5e28fadae1102"
+    },
+    {
+      "path": "m4/agents/technical-writer.spec.json",
+      "bytes": 2363,
+      "sha256": "83d76652ddc4f703e66d4673ba5b4228ae81153e9cb84e04b57cca9bcdb44cc8"
+    },
+    {
+      "path": "m4/agents/ui-implementation-engineer.spec.json",
+      "bytes": 2477,
+      "sha256": "1e1d4cd0aa3d1ed9b6be820a301583d3f5572017638ab5d13dbc7cfca809f7b4"
+    },
+    {
+      "path": "m4/agents/ux-researcher.spec.json",
+      "bytes": 2366,
+      "sha256": "e069b3fc0502a998b985b2b2e4cce6198bea93fc1658d1e691532feb2e44b73e"
+    },
+    {
+      "path": "m4/agents/visual-designer.spec.json",
+      "bytes": 2382,
+      "sha256": "9d94eb66a579ec127e42f54460608a13fecd16a519ad87a337b8c17e647eb306"
+    },
+    {
+      "path": "m4/agents/vulnerability-pentester.spec.json",
+      "bytes": 2549,
+      "sha256": "281d9a4b37b99788cc01750bcb39d99e0346bc1558aab1bda433d4a639cd44f8"
+    },
+    {
+      "path": "m4/agents/website-builder.spec.json",
+      "bytes": 2479,
+      "sha256": "2f93cbb71fd9677b208dbb728708daeb4ac4788a40f7f0ec0799d15d1791688c"
+    },
+    {
+      "path": "agents/codeforge-team-lead.spec.json",
+      "bytes": 2383,
+      "sha256": "3eecd9431d426be5de1f55299de137a2bbda6f19f85b934dfbcd11a69b2d8097"
+    },
+    {
+      "path": "agents/devops-engineer.spec.json",
+      "bytes": 2346,
+      "sha256": "6e2b688a225eb4c239a4a355f250e96cae53e124771a209976d019d7d284aca6"
+    },
+    {
+      "path": "agents/engineering-lead.spec.json",
+      "bytes": 2366,
+      "sha256": "8834aee3e5dc71971f7d79fef5cfd4c37cb1a3fdfbba29d3f8a9d6f5274b7383"
+    },
+    {
+      "path": "agents/experience-delivery-lead.spec.json",
+      "bytes": 2372,
+      "sha256": "732814006dfffb26b2b96ca73bea8376c6c26a66ebc971f5bb13c68d1a19a53b"
+    },
+    {
+      "path": "agents/product-manager.spec.json",
+      "bytes": 2282,
+      "sha256": "4a4f5ef360c03d06bd7c03ca28604bd279bd137e9cd98616aa4959c96fc72602"
+    },
+    {
+      "path": "agents/product-planning-lead.spec.json",
+      "bytes": 2312,
+      "sha256": "f85dce327c9adf9de38b36f977dc10ce9db87e961e4be02f4ee9f37bcebcd7ca"
+    },
+    {
+      "path": "agents/quality-security-lead.spec.json",
+      "bytes": 2368,
+      "sha256": "ffef7a33d58b62f2808a5bb13972ed74eb1666d17221a2c6bd5cf4bcdd9743d1"
+    },
+    {
+      "path": "agents/requirement-analyst.spec.json",
+      "bytes": 2291,
+      "sha256": "cb646ed543304c6c29a58a0b248c953ccb68ed65bd9eed168b4ed74d3c569a40"
+    },
+    {
+      "path": "agents/solution-architect.spec.json",
+      "bytes": 2359,
+      "sha256": "fb622b258264a5f889c531f9c60fc12ea4069c37ad30a79c5c84f36b6b1c2472"
+    },
+    {
+      "path": "agents/test-automation-engineer.spec.json",
+      "bytes": 2379,
+      "sha256": "93645362d2965bc53e43754c1d92aa8a3ffef63279ee59607843d86e3a5da501"
+    }
+  ],
+  "counts": {
+    "files": 53,
+    "m4_specs": 30,
+    "m1_specs_reused": 10,
+    "total_specs": 40,
+    "runtime_ready": 0
+  },
+  "notes": [
+    "Independent M4 mirror; the frozen M1 references/specs/ mirror is not overwritten.",
+    "Registry v2 keeps its original spec_path values under this mirror specs/ layout.",
+    "Real Qoder host execution is evidence-import; command means a local command only.",
+    "Missing host usage stays unavailable/null; no OS-level isolation is claimed.",
+    "Qoder native team remains 1+4, with 35 specialists in the Skill; runtime_ready remains 0."
+  ]
+}

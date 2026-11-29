@@ -16,15 +16,18 @@
 2. 一个 PR 只做一件事。
 3. 改协议时，同步检查受影响的文件：
    - `SKILL.md` 的调度说明；
-   - `references/team.json` 的组织与策略；
-   - `references/protocol/` 下的对应协议；
-   - `README.md` 中引用了该规则的部分。
-4. 本地跑一遍校验（见下），确保 CI 会过。
+   - `team.json` 与 `references/team.json`（内容必须一致）；
+   - `protocol/` 与 `references/protocol/`（内容必须一致）；
+   - `agents/` 与 `references/agents/`（内容必须一致）；
+   - `ONBOARDING.md` 与 `references/ONBOARDING.md`（内容必须一致）；
+   - `README.md` 与 `README.zh-CN.md` 中引用了该规则的部分。
+4. 改规格或运行时工具时，同步检查 `specs/`、`references/specs/`、`references/m4/`、`tools/` 和 `docs/ARCHITECTURE.md`。
+5. 本地跑一遍校验（见下），确保 CI 会过。
 
 ## 新增一个角色
 
-1. 在 `references/team.json` 的 `members` 中增加一条记录，字段与现有角色一致。
-2. 新建 `references/agents/<id>.md`，包含 frontmatter：
+1. 在 `team.json` 与 `references/team.json` 的 `members` 中同步增加一条记录，字段与现有角色一致。
+2. 新建 `agents/<id>.md`，并复制为 `references/agents/<id>.md`，包含 frontmatter：
 
    ```yaml
    ---
@@ -48,7 +51,7 @@
 
 ## 修改判档
 
-判档规则在 `references/protocol/INTAKE.md` 与 `team.json` 的 `policies.scaling`。两者必须一致：
+判档规则在 `protocol/INTAKE.md`、`references/protocol/INTAKE.md` 与 `team.json` 的 `policies.scaling`。三处必须一致：
 
 - 维度名称、分值、档位边界；
 - 覆盖优先级；
@@ -58,7 +61,7 @@
 
 ## 文风
 
-- 中文为主，术语首次出现时给出英文。
+- README 英文优先，中文同步；技术文档可使用中英双语。
 - 用「必须 / 不允许」写硬规则，用「建议」写软约束。
 - 不写无法验证的承诺（例如「保证零 bug」）。
 - 示例数据一律使用虚构名称。
@@ -66,30 +69,44 @@
 ## 本地校验
 
 ```bash
+node tools/validate-source.mjs
+```
+
+再做一次隐私与结构检查：
+
+```bash
 python3 - <<'PY'
-import json, pathlib, re, sys
+import json, pathlib, re, hashlib
 root = pathlib.Path('.')
-team = json.loads((root/'references/team.json').read_text(encoding='utf-8'))
+team = json.loads((root/'team.json').read_text(encoding='utf-8'))
+mirror = json.loads((root/'references/team.json').read_text(encoding='utf-8'))
+assert team == mirror, 'team.json mirrors differ'
 ids = [m['id'] for m in team['members']]
 assert len(ids) == len(set(ids)), 'duplicate role id'
 for i in ids:
-    assert (root/f'references/agents/{i}.md').exists(), f'missing agent file: {i}'
-bad = re.compile(r'C:\\\\Users|/Users/|@qq\.com|sk-[A-Za-z0-9]{16,}|ghp_[A-Za-z0-9]{20,}')
+    assert (root/f'agents/{i}.md').exists(), f'missing runtime agent: {i}'
+    assert (root/f'references/agents/{i}.md').exists(), f'missing skill agent: {i}'
+for rel in ['ONBOARDING.md', 'protocol/ORCHESTRATION.md', 'protocol/INTAKE.md', 'protocol/HANDOFF.md', 'protocol/RUNTIME-MODES.md']:
+    a = (root/rel).read_bytes()
+    b = (root/'references'/rel).read_bytes()
+    assert hashlib.sha256(a).digest() == hashlib.sha256(b).digest(), f'mirror differs: {rel}'
+bad = re.compile(r'C:\\\\Users|/Users/|@qq\\.com|sk-[A-Za-z0-9]{16,}|ghp_[A-Za-z0-9]{20,}')
 for p in root.rglob('*'):
-    if p.is_file() and p.suffix in {'.md', '.json', '.yml', '.yaml'}:
+    if p.is_file() and p.suffix in {'.md', '.json', '.yml', '.yaml', '.mjs', '.js'}:
         text = p.read_text(encoding='utf-8', errors='ignore')
         assert not bad.search(text), f'possible private data in {p}'
-print(f'OK: {len(ids)} roles')
+print(f'OK: {len(ids)} roles, mirrors synced, no private patterns')
 PY
 ```
 
 ## PR 检查清单
 
-- [ ] 角色文件与 `team.json` 一一对应；
+- [ ] 角色文件与 `team.json` 一一对应，运行时与 Skill 镜像同步；
 - [ ] 没有真实姓名、邮箱、绝对路径、Token 或内部项目名；
 - [ ] 协议改动已同步到所有引用处；
+- [ ] 规格、工具和运行时状态说明保持一致；
 - [ ] 文档里的命令能照抄执行；
-- [ ] 没有引入脚本、依赖或网络请求。
+- [ ] 没有引入未声明依赖、未授权网络请求或真实凭据。
 
 ## 行为准则
 

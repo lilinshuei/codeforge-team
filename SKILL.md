@@ -1,5 +1,6 @@
 ---
 name: codeforge-team
+version: 3.0.0
 author: 李临水
 description: "代码工坊专家团：40 人软件交付团队，覆盖产品规划、工程实现、质量安全与体验交付。当用户要求从需求到上线交付软件/网站/小程序/原型、代码审查、漏洞排查、安全加固、性能优化、网站搭建、UI 动效、数据可视化、产品规划/PRD，或明确说“用专家团/代码工坊/CodeForge”时使用。默认精简档；用户说“全量启用/40 人全开/全团开工/按组织级多线交付跑”时 40 人全部进入计划、按波次交付。按主管→组长→专家三级派活，交付必须带证据。"
 ---
@@ -120,3 +121,24 @@ description: "代码工坊专家团：40 人软件交付团队，覆盖产品规
 - `references/protocol/HANDOFF.md`
 - `references/protocol/RUNTIME-MODES.md`
 - `references/agents/*.md`：40 份角色提示词
+
+## M4 本地运行时与 3.0 上下文引擎
+
+在适配包根目录使用薄入口：
+
+```bash
+node tools/qoder-runtime.mjs status
+node tools/qoder-runtime.mjs summary --root state/qoder
+node tools/qoder-runtime.mjs search --query backend
+node tools/qoder-runtime.mjs context
+node tools/qoder-runtime.mjs evidence-import
+```
+
+- 真实 Qoder 宿主执行走 `evidence-import`，由操作者导出 request/response 后交给 `runtime-host.mjs` 校验留证。
+- `command` 只表示本地 workspace 脚本命令，不是宿主执行，也不得自报 host usage。
+- 宿主 usage 缺失时保持 `unavailable` / `null`，不估算 token、成本或模型 latency；命令沙箱不提供 OS 隔离。
+- 3.0 上下文引擎使用 `context-engine.mjs` 组装 Context Pack，使用 `context-cost-ledger.mjs` 记录本地估算；必读文件缺失、哈希不符、敏感文件未授权或预算不足时 fail-closed。
+- 4.0 编排候选包含 `decision-gateway.mjs`、`security-router.mjs`、`scheduler.mjs` 去重钩子、`workspace-leases.mjs`、`merge-queue.mjs`、`role-lifecycle.mjs` 和 `dynamic-cells.mjs`；只规划/审计，不自动启动 40 个进程。
+- 可选 `wsl-isolation.mjs probe` 在 WSL2 中验证 mount/PID/network namespace 与资源限制；它不替代生产主机认证。
+- M4 独立规格见 `references/m4/`，不覆盖 M1 的 `references/specs/`。
+- Qoder 原生仍是 1 位主管 + 4 位成员，35 位专家在 Skill 内；不是 40 个原生 Agent，`runtime_ready=0`。

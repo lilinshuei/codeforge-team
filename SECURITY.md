@@ -2,15 +2,14 @@
 
 ## 这个仓库里有什么
 
-主体是 Markdown 提示词与 JSON 元数据，另有一个可选的 DSH 插件适配层：
+仓库包含四部分：
 
-- `lib/index.js`：唯一的可执行文件。零依赖、无安装钩子、无联网请求、无遥测；只读取包内的 `SKILL.md`，并把它注册给宿主的技能注册表。
-- `cordis.patch.yml`：DSH 的挂载声明，只声明插件 id 与包名。
-- 不安装任何东西时，它仍然只是一个纯提示词 Skill，可以手动复制使用。
+- **Skill 与协议**：`SKILL.md`、`references/`、`agents/`、`protocol/`、`team.json`，定义角色、指挥链、任务卡和证据契约。
+- **规格与策略**：`specs/` 与 `references/m4/`，包含 M1/M4 schema、权限、并发、上下文和发布证据规则。
+- **本地运行时工具**：`tools/` 下的 Node.js 脚本，用于校验、调度、上下文组装、证据记录和治理实验。它们只在操作者明确运行时执行；`runtime_ready=0`，不是生产编排器，也不提供 OS 级隔离。
+- **可选 DSH 适配层**：`lib/index.js` 与 `cordis.patch.yml`。适配层零依赖、无安装钩子、无联网请求、无遥测，只读取包内 `SKILL.md` 并注册给宿主。
 
-它不会自行读取包外文件、调用工具或修改代码；它只影响加载它的 Agent 如何组织工作。
-
-真正的权限来自宿主（DeepSeek Harness、Qoder、Claude Code、Codex 等）授予 Agent 的能力。请按最小权限原则配置宿主。
+不运行 `tools/` 时，项目仍然只是一套提示词与协议。真正的权限来自宿主（DeepSeek Harness、Qoder、Claude Code、Codex 等）授予 Agent 的能力；请按最小权限原则配置宿主，不要把策略沙箱当作隔离边界。
 
 ## 报告问题
 

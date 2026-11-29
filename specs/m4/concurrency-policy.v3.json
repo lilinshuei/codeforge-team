@@ -1,0 +1,56 @@
+{
+  "schema": "codeforge.concurrency-policy/v3",
+  "version": "3.0.0",
+  "milestone": "M4",
+  "description": "M4 满编演练策略。认证与调度 soft 仍为 8；hard 16 只是 Registry 配置压力探针上限，未认证，不是真实 LLM 并发承诺。",
+  "supersedes_for_new_m4_work": "specs/concurrency-policy.v2.json",
+  "frozen_history": {
+    "path": "specs/concurrency-policy.v2.json",
+    "certified": 8,
+    "soft": 8,
+    "hard": 12,
+    "note": "M3 历史口径保持不变，不用 M4 hard 16 改写 M3 证据。"
+  },
+  "layers": {
+    "certified": 8,
+    "soft": 8,
+    "hard_configuration": 16
+  },
+  "by_tier": {
+    "lite": { "certified": 2, "soft": 2, "hard_configuration": 3 },
+    "standard": { "certified": 8, "soft": 8, "hard_configuration": 16 },
+    "full": { "certified": 8, "soft": 8, "hard_configuration": 16 }
+  },
+  "by_stage": {
+    "plan": { "soft": 8, "hard_configuration": 16 },
+    "build": { "soft": 8, "hard_configuration": 16 },
+    "gate": { "soft": 6, "hard_configuration": 16 },
+    "review": { "soft": 4, "hard_configuration": 16 },
+    "deliver": { "soft": 4, "hard_configuration": 16 }
+  },
+  "compatibility": {
+    "task_card_max_concurrency": 8,
+    "task_graph_max_concurrency": 8,
+    "task_card_max_hard_limit": 8,
+    "task_graph_max_hard_limit": 8,
+    "note": "Task Card v2 与 Task Graph v2 schema 仍封顶 8；不得把 graph.policy.hard_limit 写成 16。"
+  },
+  "rules": [
+    "满编演练的调度目标为 certified/soft 8，第 9 个启动必须被拒绝",
+    "hard_configuration 16 只允许在独立 Registry 配置探针中验证接受 16、拒绝 17",
+    "hard_configuration 16 不改变 Task Card/Graph 的 8 上限，不提升 certified，不促进 runtime_ready",
+    "超过 soft 8 的调度、把 40 人进入计划说成 40 人同时在线、把本地探针说成真实 LLM 负载均禁止"
+  ],
+  "evidence_required_for_promotion": [
+    "真实宿主 API 速率限制与重试数据",
+    "真实 LLM 多 Agent 并发负载与失败率",
+    "真实 token、成本、首 token 与端到端延迟",
+    "进程 CPU/RSS、队列等待 P95 与节点完成 P95",
+    "人工介入、回滚与跨机容量证据"
+  ],
+  "notes": [
+    "M4 满编演练为本地合成状态机与独立 Registry 许可探针，llm_calls=0。",
+    "Runtime Registry 的 online 心跳若来自本地探针，不等同于 runtime_ready。",
+    "hard 16 未认证；G4-R 不得据此通过。"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codeforge.local/specs/m4/retrieval-snapshot.schema.json",
+  "title": "CodeForge shared retrieval snapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "retrieval_id", "created_at", "index_sha256", "query", "candidates"],
+  "properties": {
+    "schema": { "const": "codeforge.retrieval-snapshot/v1" },
+    "retrieval_id": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "created_at": { "type": "string", "format": "date-time" },
+    "index_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "query": { "type": "string", "minLength": 1 },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "score", "reasons"],
+        "properties": {
+          "path": { "type": "string" },
+          "score": { "type": "number", "minimum": 0 },
+          "reasons": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}

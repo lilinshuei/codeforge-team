@@ -1,0 +1,32 @@
+{
+  "schema": "codeforge.release-gate-policy/v1",
+  "version": "1.0.0",
+  "milestone": "M4",
+  "work_package": "WP-M4-10",
+  "description": "2.0 交付前强制安全、依赖、权限、密钥、可访问性与人工审批门禁；证据缺失或哈希不符时 fail-closed。",
+  "thresholds": {
+    "penetration_high_severity": 0,
+    "dependency_critical_vulnerabilities": 0,
+    "permission_high_risk_direct_allow": 0,
+    "secret_findings": 0,
+    "accessibility_standard": "WCAG 2.2 AA",
+    "required_device_results": 1
+  },
+  "required_evidence": [
+    "security.penetration",
+    "security.dependency_audit",
+    "security.permission_audit",
+    "security.secret_scan",
+    "accessibility",
+    "tests",
+    "approvals.security",
+    "approvals.deliver"
+  ],
+  "rules": [
+    "每份证据必须给出 workspace 内相对路径和 SHA-256；路径逃逸、符号链接逃逸、缺失或哈希不符均阻断。",
+    "security 与 deliver 必须人工批准；批准人、决定时间和批准证据不得为空。",
+    "安全与可访问性不得自动修复或自动批准；门禁只做判定和留证。",
+    "设备矩阵至少一项真实设备结果；静态检查不能替代键盘、读屏、对比度和真机验证。",
+    "发布门禁通过不等于真实业务验收 G4-R 通过。"
+  ]
+}

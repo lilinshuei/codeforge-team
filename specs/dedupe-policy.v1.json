@@ -1,0 +1,30 @@
+{
+  "schema": "codeforge.dedupe-policy/v1",
+  "version": "1.0.0",
+  "milestone": "M3",
+  "description": "调度前检测重复任务，按相似度选择独立执行、拆分或合并；不把相似但不同的任务强行合并。",
+  "thresholds": {
+    "merge": 0.85,
+    "split": 0.65,
+    "independent_below": 0.65
+  },
+  "weights": {
+    "title": 0.15,
+    "objective": 0.3,
+    "scope": 0.25,
+    "deliverables": 0.2,
+    "agents": 0.1
+  },
+  "actions": {
+    "merge": "保留 canonical，合并交付物与 agent，重复任务标记 cancelled",
+    "split": "保留两个任务，拆分重叠范围并建立依赖",
+    "independent": "分别执行，不共享结果"
+  },
+  "rules": [
+    "合并必须保留两个任务的原始证据",
+    "合并后预算不得简单相加，必须按合并范围重算",
+    "权限按更严格的任务卡取交集",
+    "相似度低于 independent_below 不得触发合并",
+    "去重结果必须写审计与 canonical_task_id"
+  ]
+}

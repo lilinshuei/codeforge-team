@@ -1,0 +1,37 @@
+{
+  "schema": "codeforge.roi-policy/v1",
+  "version": "1.0.0",
+  "milestone": "M3",
+  "description": "新增 Agent 或优化调用前记录预计收益，完成后记录实际收益；没有对照数据的 ROI 不得写成收益。",
+  "required_fields": [
+    "id",
+    "task_id",
+    "agent_id",
+    "estimated_tokens",
+    "actual_tokens",
+    "estimated_quality_gain",
+    "actual_quality_gain",
+    "estimated_minutes_saved",
+    "actual_minutes_saved",
+    "decision",
+    "basis",
+    "synthetic",
+    "created_at"
+  ],
+  "decision_values": [
+    "keep",
+    "review",
+    "reject"
+  ],
+  "min_confidence": 0.7,
+  "min_records_m3": 20,
+  "min_records_m4": 20,
+  "rules": [
+    "estimated_tokens 必须来自明确基线，不得凭感觉填写",
+    "actual_tokens 必须来自节点记录或真实计量",
+    "quality_gain 必须有门禁或评测证据",
+    "actual 优于 estimated 才标记 keep",
+    "ROI 不足不得成为自动扩编的理由",
+    "M3 的 Token 是合成估算，必须在报告中标注 synthetic=true"
+  ]
+}

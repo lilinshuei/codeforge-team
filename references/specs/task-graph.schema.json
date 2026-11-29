@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codeforge.local/schemas/task-graph.v2.json",
+  "title": "CodeForge Task Graph v2",
+  "description": "可被 Scheduler 消费的结构化任务图。节点表达工作，边表达依赖；必须无环。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "graph_id",
+    "task_id",
+    "version",
+    "policy",
+    "nodes",
+    "edges",
+    "checkpoint",
+    "created_at"
+  ],
+  "properties": {
+    "schema": { "const": "codeforge.task-graph/v2" },
+    "graph_id": { "type": "string", "minLength": 3 },
+    "task_id": { "type": "string", "pattern": "^CF-\\d{4}-\\d{3}$" },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["max_concurrency", "fail_fast", "on_failure", "max_repair_rounds"],
+      "properties": {
+        "max_concurrency": { "type": "integer", "minimum": 1, "maximum": 8 },
+        "hard_limit": { "type": "integer", "minimum": 1, "maximum": 8 },
+        "fail_fast": { "type": "boolean" },
+        "on_failure": { "enum": ["stop", "escalate", "repair", "skip"] },
+        "max_repair_rounds": { "type": "integer", "minimum": 0, "maximum": 10 }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/node" }
+    },
+    "edges": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/edge" }
+    },
+    "checkpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled", "path"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "path": { "type": "string", "minLength": 1 }
+      }
+    },
+    "created_at": { "type": "string", "format": "date-time" }
+  },
+  "$defs": {
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "stage",
+        "owner_role",
+        "depends_on",
+        "parallel_group",
+        "inputs",
+        "outputs",
+        "gates",
+        "retry",
+        "timeout_minutes",
+        "approval_required",
+        "rollback",
+        "status"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[A-Z][A-Z0-9_-]*$" },
+        "title": { "type": "string", "minLength": 2 },
+        "stage": { "enum": ["intake", "plan", "build", "gate", "deliver", "review"] },
+        "owner_role": { "type": "string", "minLength": 2 },
+        "depends_on": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[A-Z][A-Z0-9_-]*$" },
+          "uniqueItems": true
+        },
+        "parallel_group": { "type": "string", "minLength": 1 },
+        "inputs": { "type": "array", "items": { "type": "string" } },
+        "outputs": { "type": "array", "items": { "type": "string" } },
+        "gates": {
+          "type": "array",
+          "items": { "enum": ["plan", "build", "test", "security", "deliver"] },
+          "uniqueItems": true
+        },
+        "retry": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["max_attempts", "backoff_seconds"],
+          "properties": {
+            "max_attempts": { "type": "integer", "minimum": 1, "maximum": 10 },
+            "backoff_seconds": { "type": "integer", "minimum": 0, "maximum": 3600 }
+          }
+        },
+        "timeout_minutes": { "type": "integer", "minimum": 1, "maximum": 1440 },
+        "approval_required": { "type": "boolean" },
+        "rollback": { "type": "string", "minLength": 2 },
+        "status": {
+          "enum": [
+            "pending",
+            "ready",
+            "running",
+            "blocked",
+            "done",
+            "failed",
+            "skipped",
+            "cancelled"
+          ]
+        }
+      }
+    },
+    "edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from", "to", "type"],
+      "properties": {
+        "from": { "type": "string", "pattern": "^[A-Z][A-Z0-9_-]*$" },
+        "to": { "type": "string", "pattern": "^[A-Z][A-Z0-9_-]*$" },
+        "type": {
+          "enum": ["finish-to-start", "start-to-start", "finish-to-finish"]
+        }
+      }
+    }
+  }
+}

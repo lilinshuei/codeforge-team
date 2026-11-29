@@ -2,6 +2,35 @@
 
 所有值得记录的变更都会写在这里。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
+## [3.0.0] - 2026-11-29
+
+### Added
+
+- M0–M3 运行时源码：Registry、Task Graph、Orchestrator、Scheduler、权限门禁、沙箱策略、只读记忆、Checkpoint、Token 预算、质量门禁、自动修复实验、Evaluator、去重与 ROI 台账。
+- M4 规格：宿主请求/响应契约、Context Pack、组织记忆、发布证据、Registry Runtime 与工具 schema。
+- 3.0 上下文引擎：来源 SHA-256、敏感度、TTL、可见度、必读文件与预算门禁，失败时 fail-closed。
+- 4.0 编排候选：决策账本、安全路由、工作区租约、合并队列、角色生命周期与动态工作单元。
+- 宿主兼容性矩阵：DeepSeek Harness、Qoder、WorkBuddy、Claude Code、Codex CLI，以及 ZCode、OpenCode、Kimi Code、Kiro、Antigravity、Grok Build、MiniMax Code 等手动原生宿主。
+
+### Changed
+
+- 仓库扩展为「Skill 镜像 + 运行时根目录」双结构，CI 检查 `team.json`、`agents/`、`protocol/`、`ONBOARDING.md` 两边一致。
+- README 改为英文优先，中文完整保留在 `README.zh-CN.md`；新增双语兼容性文档。
+- 3.0 的推荐安装方式改为 GitHub；npm registry 在 3.0 发布前仍提供 1.0.2。
+
+### Security
+
+- 移除发布者邮箱、本机绝对路径、运行时 `state/` 与临时发布产物。
+- 将沙箱自测中的合成 secret 改名 canary，避免被密钥扫描误报；127.0.0.1 仅保留为沙箱负控测试目标。
+- 上下文索引从脱敏后的源码重新生成，不包含本机路径或发布者联系方式。
+
+### Limitations
+
+- `runtime_ready=0`：运行时是带合成证据的本地技术骨架，不是生产级多 Agent 编排器。
+- 不提供 OS 级隔离，不保证 40 个并发 Agent，也不把本地命令冒充成宿主执行。
+- WorkBuddy 适配器需要 `CODEFORGE_WORKBUDDY_SRC`；客户端导入冒烟仍待验证。
+- 3.0 尚未发布到 npm；使用 GitHub 安装或克隆源码。
+
 ## [1.0.2] - 2026-11-10
 
 ### Fixed

@@ -1,0 +1,85 @@
+{
+  "schema": "codeforge.evaluator-policy/v2",
+  "version": "2.0.0",
+  "milestone": "M4",
+  "description": "Evaluator v2 preserves the v1 five-dimensional rubric, imports only real-host or local-verified evidence, and never turns synthetic controls or missing samples into role scores.",
+  "weights": {
+    "delivery": 30,
+    "evidence": 20,
+    "efficiency": 20,
+    "reliability": 20,
+    "compliance": 10
+  },
+  "pass_score": 75,
+  "grades": [
+    { "min": 90, "grade": "A" },
+    { "min": 80, "grade": "B" },
+    { "min": 70, "grade": "C" },
+    { "min": 0, "grade": "D" }
+  ],
+  "dimensions": {
+    "delivery": "v1 role rubric: completed nodes / assigned nodes",
+    "evidence": "v1 role rubric: (valid handoffs + verified checkpoints) / (completed nodes * 2)",
+    "efficiency": "v1 task rubric, but only when every included node has host-reported usage; otherwise null",
+    "reliability": "v1 task rubric averaged over the role's task samples",
+    "compliance": "v1 task rubric averaged over the role's task samples"
+  },
+  "evidence": {
+    "accepted_sources": ["real-host", "local-verified"],
+    "rejected_sources": ["synthetic", "unknown", "unverified"],
+    "synthetic_uses": ["negative-control", "tests"],
+    "dedupe_key": ["task_id", "node_id"],
+    "duplicate_policy": "identical records are ignored; conflicting records for the same task/node are rejected",
+    "local_verified_requirement": "verification.method=sidecar-sha256 with matching request_sha256 and response_sha256; hashes use canonical JSON and metrics must match the response sidecar",
+    "sidecar_files": ["request.json", "response.json", "usage.json"],
+    "sidecar_root": "state/real/<task>/<node>/",
+    "usage_requirement": "usage.host_reported must be true; state.tokens_used and local estimates never count as cost"
+  },
+  "role_scoring": {
+    "inactive_score": null,
+    "inactive_status": "not-evaluated",
+    "inactive_reason": "no-real-sample",
+    "min_completed_nodes": 1,
+    "min_available_weight": 80,
+    "missing_dimension_policy": "null; reweight only available dimensions and publish coverage, never impute a full score",
+    "cost_policy": "tokens_used and cost_usd are null unless usage is host-reported; efficiency is null if any included node lacks host-reported usage",
+    "rules": [
+      "All 40 team.json roles receive either status=scored or status=not-evaluated with a reason",
+      "Synthetic evidence is excluded from role scoring and trend history",
+      "Role scores remain advisory and must trace to task/node evidence",
+      "Cost and quality dimensions remain separately visible"
+    ]
+  },
+  "trend": {
+    "min_points": 2,
+    "max_history": 50,
+    "direction_threshold": 0.01
+  },
+  "regression": {
+    "max_score_drop": 5,
+    "max_dimension_drop": 10,
+    "block_below_pass_score": true,
+    "negative_control_max_score": 60,
+    "require_baseline": true,
+    "not_evaluated_is_warning": true
+  },
+  "negative_control": {
+    "task_id": "CF-2026-CAL-01",
+    "source": "synthetic",
+    "metrics": {
+      "completion_rate": 0.5,
+      "gate_pass_rate": 0.5,
+      "handoff_rate": 0.5,
+      "checkpoint_rate": 0.5,
+      "test_evidence_rate": 0,
+      "saved_pct": 0,
+      "budget_status": "exhausted",
+      "failed_nodes": 1,
+      "recovery_failures": 1,
+      "recovery_rate": 0.5,
+      "security_pass": false,
+      "approval_pass": false,
+      "permission_violations": 1
+    }
+  }
+}

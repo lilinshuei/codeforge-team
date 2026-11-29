@@ -1,0 +1,364 @@
+{
+  "schema": "codeforge.m4-spec-manifest/v1",
+  "generated_at": "2026-11-24T05:08:31.440Z",
+  "milestone": "M4",
+  "work_package": "WP-M4-02",
+  "counts": {
+    "team_roles": 40,
+    "m1_specs_reused": 10,
+    "m4_specs_generated": 30,
+    "total_specs": 40,
+    "runtime_ready": 0
+  },
+  "outputs": {
+    "specs": "specs/m4/agents/",
+    "agent_spec_schema": "specs/m4/agent-spec.v2.schema.json",
+    "registry": "specs/agent-registry.v2.json",
+    "registry_schema": "specs/m4/agent-registry.v2.schema.json",
+    "routing": "specs/model-routing.v3.json"
+  },
+  "source_files": [
+    {
+      "path": "team.json",
+      "sha256": "e27331afc9b487a4a530c1b1cc218f63b9c78e35a1457e80e6818fb846162267"
+    },
+    {
+      "path": "upgrade-distribution.csv",
+      "sha256": "e3bb871d54b6bceed4da5f45f6d3c7ba1881194ab40e0ebcfdab805e9911384f"
+    },
+    {
+      "path": "specs/agent-spec.schema.json",
+      "sha256": "5f1916bafbed9b3d6a7bed2db6b7fe5a75e9643198a9d7159a8b9db858379d3a"
+    },
+    {
+      "path": "specs/permission-matrix.json",
+      "sha256": "43412a71862e4e9450f3b92ea81aaa44b4fa449c0536590359c2e6c576847eca"
+    },
+    {
+      "path": "specs/agent-registry.v1.json",
+      "sha256": "8a9c3fbe012f5304cb0a1e2683e2ab90a55a1c6f8a664b7fee4834322afa3510"
+    },
+    {
+      "path": "specs/model-routing.v2.json",
+      "sha256": "29676bbe6eb3a91de7d829ad0c5f426581e58e2e676fc1157f8c378908532797"
+    },
+    {
+      "path": "agents/codeforge-team-lead.md",
+      "sha256": "8a5a5e1b26375ecac0a68cf81ae20bf40a2e10125eb07224c6f0cf858bc2615a"
+    },
+    {
+      "path": "agents/product-planning-lead.md",
+      "sha256": "9eb3cd5036ddab260fdcc1c4bb66ac9082604e1096dac846de0e2fdec2b6ea73"
+    },
+    {
+      "path": "agents/engineering-lead.md",
+      "sha256": "d685582a903f4e41c13ccbf13644ec400eec8b52bc3062e8c6670c6fa74cf83d"
+    },
+    {
+      "path": "agents/quality-security-lead.md",
+      "sha256": "c90e688c03285bbeb6572931ba9619bd8a6a6cdf581bf59428eb06c071985c99"
+    },
+    {
+      "path": "agents/experience-delivery-lead.md",
+      "sha256": "ee4f862e511ef7f1b7440f4dc5e10e569d1f1db334797c946afb901707ad9a67"
+    },
+    {
+      "path": "agents/requirement-analyst.md",
+      "sha256": "dc25f91cf2dd188f802b86a42b022c67e79bb1073234d8a2b72aaf191d191e9a"
+    },
+    {
+      "path": "agents/product-manager.md",
+      "sha256": "7c6874c1a71985268acc385057fbe8d281822ce170b8f754a80e1583e02f1034"
+    },
+    {
+      "path": "agents/ux-researcher.md",
+      "sha256": "a42faf56e6af6977ab283c0c5b62ad00de637d0c20acdfaa111db1313c84ad28"
+    },
+    {
+      "path": "agents/interaction-designer.md",
+      "sha256": "617edc236c038a50146e2b24b87e35bbb92ca3262b1c7f23a4aca9fd1225763b"
+    },
+    {
+      "path": "agents/visual-designer.md",
+      "sha256": "518859d1b0f62fba4d4b1c7ac29281737b6193fce844f13b15970dd94030c2cd"
+    },
+    {
+      "path": "agents/market-researcher.md",
+      "sha256": "9420686711adc1b0c0fa5c8f0c244dd80f38671f00cff9588999e62e120389e8"
+    },
+    {
+      "path": "agents/product-analyst.md",
+      "sha256": "588f3019bbafc88f259cdc951cb762a162e1e9a62b970725930ef130e30ebf29"
+    },
+    {
+      "path": "agents/monetization-strategist.md",
+      "sha256": "a03679f89f10ab1f4168e3de604b094759f441178c93e85e673b352f24b79356"
+    },
+    {
+      "path": "agents/agile-coach.md",
+      "sha256": "bb8aa99d210f80a5e9885a22636c868b46ed24ada47b833e1e6f295a86a9b835"
+    },
+    {
+      "path": "agents/solution-architect.md",
+      "sha256": "3b7fd7d5e01d8dca2d89d6b8b3c012285638691ec9579f992a2e8e8667d1f527"
+    },
+    {
+      "path": "agents/frontend-engineer.md",
+      "sha256": "344622883be98f838734fa77fd2c2c6e02f11da20c0e57e2cbd34fac944dd146"
+    },
+    {
+      "path": "agents/backend-engineer.md",
+      "sha256": "476f0d8b9dbd915ec9c2348f26c7e77522d9ac583687491290732d22ba72dc2a"
+    },
+    {
+      "path": "agents/fullstack-prototyper.md",
+      "sha256": "04b9c5e45f80adead44ad3a99a1111294a771bb26d14f89b21ab728dec8d64be"
+    },
+    {
+      "path": "agents/database-engineer.md",
+      "sha256": "a64df0ef57b81d9541b6f641e5780d6c7b9d4eb10b79273bbe2ee4297aa1fe66"
+    },
+    {
+      "path": "agents/api-integrator.md",
+      "sha256": "f1435033083aed337fd039187a70a058458dab74bc40c3ae43f65ac75d0793db"
+    },
+    {
+      "path": "agents/crossplatform-engineer.md",
+      "sha256": "371ea33a6c1fdbec2365d793092376291997a729823f6930ee16a805257f8495"
+    },
+    {
+      "path": "agents/website-builder.md",
+      "sha256": "26f203913dfee0efe20a2d4b63e554fb33208891fc67f6ae5a127ea232cc57a8"
+    },
+    {
+      "path": "agents/devops-engineer.md",
+      "sha256": "457ae3de1f9984b2e4415185ececccc04c17ad0524397dfdc9ed76edc5de0567"
+    },
+    {
+      "path": "agents/code-reviewer.md",
+      "sha256": "fcbec5cb9936c49052bea77f0448ef7574f07ddd233ca4907af3a1a27878fdc2"
+    },
+    {
+      "path": "agents/refactoring-engineer.md",
+      "sha256": "f27e1be99238071d363372beaa3474f38b186385fee8ebac7a1572c1c24a4cd2"
+    },
+    {
+      "path": "agents/qa-engineer.md",
+      "sha256": "4920c92d95c6713ee22eb8c9bd67b82031373ea27776ec4a4108beef305c1cca"
+    },
+    {
+      "path": "agents/test-automation-engineer.md",
+      "sha256": "658b697ac63f43e957d8ee407db93590483cffb97c8679a217ec6df7daa7e570"
+    },
+    {
+      "path": "agents/security-code-auditor.md",
+      "sha256": "b187647697bd4ab12fb03bb91c5f2b6a0aa988ae9cf1549f23f62deaa9dea71f"
+    },
+    {
+      "path": "agents/vulnerability-pentester.md",
+      "sha256": "1b2b65f3ff0c2dcc239d4caf8bb910313f1fab25cb08d167f070022575eda5a1"
+    },
+    {
+      "path": "agents/performance-engineer.md",
+      "sha256": "adc0a439b9f1c9c12944e0a45b7bfc4f4e2ae95b929904795bf8c32a8ab9c0f6"
+    },
+    {
+      "path": "agents/accessibility-reviewer.md",
+      "sha256": "d358004e5742cb1540e51180e9190734b0763afc3acdde926e45c796eed781d0"
+    },
+    {
+      "path": "agents/release-gatekeeper.md",
+      "sha256": "5c3760a5cc5b2fa71bf905edf20c168685d8cd32de7a8011c1de6510214c5e97"
+    },
+    {
+      "path": "agents/ui-implementation-engineer.md",
+      "sha256": "7f3136183c8b1f1b5c6a60103be01e04115952259aa70a1a02c1650162434dc2"
+    },
+    {
+      "path": "agents/creative-motion-engineer.md",
+      "sha256": "807155ce7151c6bf088ab622bb2c0c738695da8e16a632f2ab7ea06c54bbdd09"
+    },
+    {
+      "path": "agents/data-viz-engineer.md",
+      "sha256": "59cf8e2e0965f442564117104df29ba01d9c505968b29a64a35d79ddad075441"
+    },
+    {
+      "path": "agents/technical-writer.md",
+      "sha256": "ca8a18c58d916bc99624fbf8f7f9ce086c5ded5c7a728caadf93e2ddbc1326f9"
+    },
+    {
+      "path": "agents/delivery-manager.md",
+      "sha256": "52187f0c00ffd7d28d58ee305266e450f07c4e7e599015872862ad95bb75788c"
+    },
+    {
+      "path": "agents/seo-growth-engineer.md",
+      "sha256": "5d1cf29a8b05bdc1cbaf082be495fbf14810aeaee1214b47314c22d0174cb3bf"
+    },
+    {
+      "path": "agents/presentation-designer.md",
+      "sha256": "ae49c5e243510d84817ad67aeb2d8c6f068fded40492cb12ef611135e865ea54"
+    },
+    {
+      "path": "agents/customer-success-engineer.md",
+      "sha256": "a59e724e4fd65df6226fa28ff050533f79ef9c1d21f6878eef31d273d628a579"
+    }
+  ],
+  "generated_specs": [
+    {
+      "role_id": "ux-researcher",
+      "path": "specs/m4/agents/ux-researcher.spec.json",
+      "sha256": "e069b3fc0502a998b985b2b2e4cce6198bea93fc1658d1e691532feb2e44b73e"
+    },
+    {
+      "role_id": "interaction-designer",
+      "path": "specs/m4/agents/interaction-designer.spec.json",
+      "sha256": "85361b025086af5551f4066e9d80f6847b1c4bcd760c692059e575787529770f"
+    },
+    {
+      "role_id": "visual-designer",
+      "path": "specs/m4/agents/visual-designer.spec.json",
+      "sha256": "9d94eb66a579ec127e42f54460608a13fecd16a519ad87a337b8c17e647eb306"
+    },
+    {
+      "role_id": "market-researcher",
+      "path": "specs/m4/agents/market-researcher.spec.json",
+      "sha256": "3dbf1e98bcaa029ee7237458505e6b50b2e57849eab911c7be02e0f3a24450cf"
+    },
+    {
+      "role_id": "product-analyst",
+      "path": "specs/m4/agents/product-analyst.spec.json",
+      "sha256": "9d04835fdb37522cb3ca5e742c5e5a7fc8f4594c0bde78a4323abaa6a504c1f2"
+    },
+    {
+      "role_id": "monetization-strategist",
+      "path": "specs/m4/agents/monetization-strategist.spec.json",
+      "sha256": "98902150d3f75cb6142172d62b3f2da9c2fd10bd2591f98b1b169807229be7aa"
+    },
+    {
+      "role_id": "agile-coach",
+      "path": "specs/m4/agents/agile-coach.spec.json",
+      "sha256": "3104d283d47e31e8446cba498d8fceae9a24b5b18d0f17a830f7d6cb1c772c9f"
+    },
+    {
+      "role_id": "frontend-engineer",
+      "path": "specs/m4/agents/frontend-engineer.spec.json",
+      "sha256": "3e057fac0656fdb6790f37c4023533f2715191d88a77bcd6b6e4d9aca7afe297"
+    },
+    {
+      "role_id": "backend-engineer",
+      "path": "specs/m4/agents/backend-engineer.spec.json",
+      "sha256": "68d769517046a11b98bc3f69064eb6d10981b43a10779aa0706140f49cb0960a"
+    },
+    {
+      "role_id": "fullstack-prototyper",
+      "path": "specs/m4/agents/fullstack-prototyper.spec.json",
+      "sha256": "3bfa9f011d00556ed893623596019871a511a1957ae94b2442aa3b97177af2a4"
+    },
+    {
+      "role_id": "database-engineer",
+      "path": "specs/m4/agents/database-engineer.spec.json",
+      "sha256": "a02d2c4e364c09819123d363c99c0f9a0386f85faf66f1607665202cf40d2f5c"
+    },
+    {
+      "role_id": "api-integrator",
+      "path": "specs/m4/agents/api-integrator.spec.json",
+      "sha256": "4e46d988e3a5f931c568ad7ef21389b43d3c877039b804b8ca56cd36a8aab59e"
+    },
+    {
+      "role_id": "crossplatform-engineer",
+      "path": "specs/m4/agents/crossplatform-engineer.spec.json",
+      "sha256": "11b465b865fbd24c703057d250eeaceacf9197624b95278953bcbda9611fac30"
+    },
+    {
+      "role_id": "website-builder",
+      "path": "specs/m4/agents/website-builder.spec.json",
+      "sha256": "2f93cbb71fd9677b208dbb728708daeb4ac4788a40f7f0ec0799d15d1791688c"
+    },
+    {
+      "role_id": "code-reviewer",
+      "path": "specs/m4/agents/code-reviewer.spec.json",
+      "sha256": "aadc17322556611bf914146f10323d4fccf2fea7e182e83dffce1a76c4c03570"
+    },
+    {
+      "role_id": "refactoring-engineer",
+      "path": "specs/m4/agents/refactoring-engineer.spec.json",
+      "sha256": "0205522a19e8aa4070330b5ad89f3f6860d08dd22f3ce282a76bd097cd3a745f"
+    },
+    {
+      "role_id": "qa-engineer",
+      "path": "specs/m4/agents/qa-engineer.spec.json",
+      "sha256": "ea68bd60951f80d3b19623fcb71391518a2f207c64199374cfa4a5022f92600d"
+    },
+    {
+      "role_id": "security-code-auditor",
+      "path": "specs/m4/agents/security-code-auditor.spec.json",
+      "sha256": "253411ed23b7f008398c1833b2b109667fe1ee44550b739ffaffcddf572d10ab"
+    },
+    {
+      "role_id": "vulnerability-pentester",
+      "path": "specs/m4/agents/vulnerability-pentester.spec.json",
+      "sha256": "281d9a4b37b99788cc01750bcb39d99e0346bc1558aab1bda433d4a639cd44f8"
+    },
+    {
+      "role_id": "performance-engineer",
+      "path": "specs/m4/agents/performance-engineer.spec.json",
+      "sha256": "c34416b6187c8a577f88e402f1f6ac4c61a817c3381121b46339b23006263e6f"
+    },
+    {
+      "role_id": "accessibility-reviewer",
+      "path": "specs/m4/agents/accessibility-reviewer.spec.json",
+      "sha256": "6739cd83c018f23da967017d6987b56f118a2298b013dfc90dfc5d6312db5c36"
+    },
+    {
+      "role_id": "release-gatekeeper",
+      "path": "specs/m4/agents/release-gatekeeper.spec.json",
+      "sha256": "c829d5511b0acccf22bd1e8e6382a6e02a9b4b1a592299610759ffb9544267f1"
+    },
+    {
+      "role_id": "ui-implementation-engineer",
+      "path": "specs/m4/agents/ui-implementation-engineer.spec.json",
+      "sha256": "1e1d4cd0aa3d1ed9b6be820a301583d3f5572017638ab5d13dbc7cfca809f7b4"
+    },
+    {
+      "role_id": "creative-motion-engineer",
+      "path": "specs/m4/agents/creative-motion-engineer.spec.json",
+      "sha256": "1ca4e4152f9b967e9d2ec1d5a551ee5ec39008cabd9423b9f52f80cdac2e7d30"
+    },
+    {
+      "role_id": "data-viz-engineer",
+      "path": "specs/m4/agents/data-viz-engineer.spec.json",
+      "sha256": "fc27ba4f5c3e6cef43865f896d276b52e2aa7527fb560b1884d7e517975e7df2"
+    },
+    {
+      "role_id": "technical-writer",
+      "path": "specs/m4/agents/technical-writer.spec.json",
+      "sha256": "83d76652ddc4f703e66d4673ba5b4228ae81153e9cb84e04b57cca9bcdb44cc8"
+    },
+    {
+      "role_id": "delivery-manager",
+      "path": "specs/m4/agents/delivery-manager.spec.json",
+      "sha256": "3667f303dbcda87cf7093f5620bc9d0a4fdc12341d1bf6669c4f0c31c5219de0"
+    },
+    {
+      "role_id": "seo-growth-engineer",
+      "path": "specs/m4/agents/seo-growth-engineer.spec.json",
+      "sha256": "1ff5daaeebc0165fcff7db14fe2723b5ca476116dc265dd8c2a5e28fadae1102"
+    },
+    {
+      "role_id": "presentation-designer",
+      "path": "specs/m4/agents/presentation-designer.spec.json",
+      "sha256": "0cfa479b632b7cdb6987a37b5528f259312facff2125f2cca41401a00e76d344"
+    },
+    {
+      "role_id": "customer-success-engineer",
+      "path": "specs/m4/agents/customer-success-engineer.spec.json",
+      "sha256": "4a31108f07be2765f106cec390331d5ee4674a066729f590970e6def04624666"
+    }
+  ],
+  "boundaries": [
+    "M1 specs/agents/ remains 10 files and is not rewritten.",
+    "M1 Registry v1 and routing v2 remain historical snapshots.",
+    "Qoder 27-file M1 mirror and adapters/dist are not modified by this builder.",
+    "40/40 draft Spec does not imply 40 active agents or runtime_ready=40."
+  ]
+}

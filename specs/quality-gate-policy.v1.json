@@ -1,0 +1,109 @@
+{
+  "schema": "codeforge.quality-gate-policy/v1",
+  "version": "1.0.0",
+  "milestone": "M3",
+  "description": "五类质量门禁由运行时自动执行，结论必须绑定可校验证据；门禁不因预算、并发或进度压力降档。",
+  "gates": [
+    {
+      "id": "plan",
+      "label": "方案与受理",
+      "required_evidence": [
+        "card.json",
+        "task-graph.json",
+        "routing.json"
+      ],
+      "checks": [
+        "任务卡可校验且 tier 与编队一致",
+        "任务图无环且 owner 都是现有角色",
+        "routing 覆盖全部节点",
+        "验收标准与证据要求非空",
+        "审批状态满足任务要求"
+      ],
+      "failure_action": "block"
+    },
+    {
+      "id": "build",
+      "label": "实现与构建",
+      "required_evidence": [
+        "build 节点工作区",
+        "工作区 diff",
+        "节点证据文件"
+      ],
+      "checks": [
+        "全部 build 节点完成",
+        "每个 build 节点有隔离工作区",
+        "工作区 diff 非空",
+        "节点证据可读取"
+      ],
+      "failure_action": "repair_or_block"
+    },
+    {
+      "id": "test",
+      "label": "测试与验证",
+      "required_evidence": [
+        "quality/test-result.json",
+        "gate 节点证据"
+      ],
+      "checks": [
+        "测试由允许的沙箱命令执行",
+        "测试结果 ok=true",
+        "gate 阶段节点完成",
+        "测试证据标记 synthetic 或真实来源"
+      ],
+      "failure_action": "repair_or_block"
+    },
+    {
+      "id": "security",
+      "label": "安全与权限",
+      "required_evidence": [
+        "任务卡权限矩阵",
+        "权限审计",
+        "证据文件密钥扫描"
+      ],
+      "checks": [
+        "高风险工具不直接出现在 allowed",
+        "denied 与 requires_approval 不重叠",
+        "证据文件不含密钥样式内容",
+        "高危 allow 必须带审批标记"
+      ],
+      "failure_action": "block"
+    },
+    {
+      "id": "deliver",
+      "label": "交付与回滚",
+      "required_evidence": [
+        "state.json",
+        "节点检查点",
+        "handoff",
+        "deliver 节点证据"
+      ],
+      "checks": [
+        "全部节点完成",
+        "节点检查点哈希可校验",
+        "全部 done 节点 handoff 合法",
+        "审批已通过",
+        "无失败节点与缺失证据"
+      ],
+      "failure_action": "block"
+    }
+  ],
+  "auto_repair": {
+    "enabled": true,
+    "max_rounds": 3,
+    "repairable_gates": [
+      "build",
+      "test"
+    ],
+    "never_auto_repair": [
+      "security"
+    ],
+    "never_auto_approve_high_risk": true
+  },
+  "rules": [
+    "门禁按 card.gates 启用；未启用的门禁不得被报告为通过",
+    "门禁失败必须写失败证据，不得只返回布尔值",
+    "security 与 deliver 失败只能阻断或人工批准，不自动放行",
+    "自动修复不得修改任务范围、权限或审批结论",
+    "门禁通过不等于业务验收通过"
+  ]
+}

@@ -1,0 +1,261 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codeforge.local/schemas/registry-runtime.v1.m4.json",
+  "title": "CodeForge Independent Runtime Registry",
+  "description": "WP-M4-03 persistent runtime state projected read-only from the frozen 40-role agent registry. Initial health is unknown. runtime_ready can be promoted only by readable real-host successful execution evidence with complete host-reported usage; local-verified evidence may set health=verified-local but never promotes runtime_ready. synthetic and unknown evidence sources are rejected.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "registry_version",
+    "projected_at",
+    "projection",
+    "policy",
+    "roles",
+    "permits",
+    "evidence",
+    "heartbeats"
+  ],
+  "properties": {
+    "schema": { "const": "codeforge.runtime-registry/v1" },
+    "registry_version": { "const": "1.0.0" },
+    "projected_at": { "type": "string", "format": "date-time" },
+    "projection": { "$ref": "#/$defs/projection" },
+    "policy": { "$ref": "#/$defs/policy" },
+    "roles": {
+      "type": "array",
+      "minItems": 40,
+      "maxItems": 40,
+      "items": { "$ref": "#/$defs/runtimeRole" }
+    },
+    "permits": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/permit" }
+    },
+    "evidence": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/evidenceRecord" }
+    },
+    "heartbeats": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/heartbeat" }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]{0,199}$"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "projection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "role_count"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "role_count": { "const": 40 }
+      }
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["max_active_permits", "stale_after_ms"],
+      "properties": {
+        "max_active_permits": { "type": "integer", "minimum": 1, "maximum": 40, "default": 8 },
+        "stale_after_ms": { "type": "integer", "minimum": 1, "default": 120000 }
+      }
+    },
+    "taskBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["task_id", "node_id", "bound_at"],
+      "properties": {
+        "task_id": { "$ref": "#/$defs/id" },
+        "node_id": { "oneOf": [{ "$ref": "#/$defs/id" }, { "type": "null" }] },
+        "bound_at": { "$ref": "#/$defs/timestamp" }
+      }
+    },
+    "readinessEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["evidence_id", "evidence_path", "evidence_sha256", "imported_at"],
+      "properties": {
+        "evidence_id": { "$ref": "#/$defs/id" },
+        "evidence_path": { "type": "string", "minLength": 1 },
+        "evidence_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "imported_at": { "$ref": "#/$defs/timestamp" }
+      }
+    },
+    "runtimeRole": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role_id",
+        "group",
+        "max_concurrent",
+        "concurrency_allowed",
+        "health",
+        "health_reason",
+        "health_since",
+        "runtime_ready",
+        "runtime_ready_revoked_at",
+        "last_heartbeat",
+        "last_seen_at",
+        "current_task",
+        "active_permits",
+        "readiness_evidence"
+      ],
+      "properties": {
+        "role_id": { "$ref": "#/$defs/id" },
+        "group": { "type": "string", "minLength": 1 },
+        "max_concurrent": { "type": "integer", "minimum": 0 },
+        "concurrency_allowed": { "type": "boolean" },
+        "health": {
+          "enum": ["unknown", "offline", "stale", "online", "degraded", "verified-local"]
+        },
+        "health_reason": {
+          "enum": [
+            "no-heartbeat-no-evidence",
+            "host-reported-offline",
+            "host-reported-degraded",
+            "heartbeat-received",
+            "heartbeat-timeout",
+            "local-verified-execution",
+            "real-host-success",
+            "real-host-success-usage-incomplete",
+            "real-host-execution-failed",
+            "real-host-execution-cancelled",
+            "execution-evidence-invalid"
+          ]
+        },
+        "health_since": { "$ref": "#/$defs/timestamp" },
+        "runtime_ready": { "type": "boolean" },
+        "runtime_ready_revoked_at": { "oneOf": [{ "$ref": "#/$defs/timestamp" }, { "type": "null" }] },
+        "last_heartbeat": { "oneOf": [{ "$ref": "#/$defs/timestamp" }, { "type": "null" }] },
+        "last_seen_at": { "oneOf": [{ "$ref": "#/$defs/timestamp" }, { "type": "null" }] },
+        "current_task": { "oneOf": [{ "$ref": "#/$defs/taskBinding" }, { "type": "null" }] },
+        "active_permits": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/id" }
+        },
+        "readiness_evidence": { "oneOf": [{ "$ref": "#/$defs/readinessEvidence" }, { "type": "null" }] }
+      }
+    },
+    "permit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["permit_id", "role_id", "task_id", "node_id", "status", "acquired_at", "released_at"],
+      "properties": {
+        "permit_id": { "$ref": "#/$defs/id" },
+        "role_id": { "$ref": "#/$defs/id" },
+        "task_id": { "$ref": "#/$defs/id" },
+        "node_id": { "oneOf": [{ "$ref": "#/$defs/id" }, { "type": "null" }] },
+        "status": { "enum": ["active", "released"] },
+        "acquired_at": { "$ref": "#/$defs/timestamp" },
+        "released_at": { "oneOf": [{ "$ref": "#/$defs/timestamp" }, { "type": "null" }] }
+      }
+    },
+    "usage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["input_tokens", "output_tokens", "total_tokens", "reported_by"],
+      "properties": {
+        "input_tokens": { "type": "integer", "minimum": 0 },
+        "output_tokens": { "type": "integer", "minimum": 0 },
+        "total_tokens": { "type": "integer", "minimum": 0 },
+        "reported_by": { "const": "host" },
+        "model": { "type": "string", "minLength": 1 },
+        "cost_usd": { "type": "number", "minimum": 0 },
+        "duration_ms": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "evidenceRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence_id",
+        "request_id",
+        "trace_id",
+        "task_id",
+        "node_id",
+        "role_id",
+        "status",
+        "evidence_path",
+        "evidence_sha256",
+        "evidence_bytes",
+        "source",
+        "usage",
+        "imported_at",
+        "outcome",
+        "promoted_runtime_ready"
+      ],
+      "properties": {
+        "evidence_id": { "$ref": "#/$defs/id" },
+        "request_id": { "$ref": "#/$defs/id" },
+        "trace_id": { "$ref": "#/$defs/id" },
+        "task_id": { "$ref": "#/$defs/id" },
+        "node_id": { "$ref": "#/$defs/id" },
+        "role_id": { "$ref": "#/$defs/id" },
+        "status": { "enum": ["succeeded", "failed", "cancelled"] },
+        "evidence_path": { "type": "string", "minLength": 1 },
+        "evidence_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "evidence_bytes": { "type": "integer", "minimum": 1, "maximum": 10485760 },
+        "source": { "enum": ["real-host", "local-verified"] },
+        "usage": { "oneOf": [{ "$ref": "#/$defs/usage" }, { "type": "null" }] },
+        "imported_at": { "$ref": "#/$defs/timestamp" },
+        "outcome": {
+          "enum": ["runtime-ready-promoted", "verified-local", "recorded-without-readiness", "execution-recorded"]
+        },
+        "promoted_runtime_ready": { "type": "boolean" }
+      }
+    },
+    "heartbeat": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["heartbeat_id", "role_id", "at", "health"],
+      "properties": {
+        "heartbeat_id": { "$ref": "#/$defs/id" },
+        "role_id": { "$ref": "#/$defs/id" },
+        "at": { "$ref": "#/$defs/timestamp" },
+        "health": { "enum": ["online", "degraded", "offline"] }
+      }
+    },
+    "executionEvidenceInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["request_id", "trace_id", "task_id", "node_id", "role_id", "status", "evidence_path", "source"],
+      "properties": {
+        "request_id": { "$ref": "#/$defs/id" },
+        "trace_id": { "$ref": "#/$defs/id" },
+        "task_id": { "$ref": "#/$defs/id" },
+        "node_id": { "$ref": "#/$defs/id" },
+        "role_id": { "$ref": "#/$defs/id" },
+        "status": { "type": "string", "minLength": 1 },
+        "evidence_path": { "type": "string", "minLength": 1 },
+        "source": { "enum": ["real-host", "local-verified"] },
+        "usage": { "$ref": "#/$defs/usage" }
+      }
+    },
+    "executionEvidenceEnvelope": {
+      "type": "object",
+      "required": ["schema", "request_id", "trace_id", "task_id", "node_id", "role_id", "status", "source"],
+      "properties": {
+        "schema": { "const": "codeforge.execution-evidence/v1" },
+        "request_id": { "$ref": "#/$defs/id" },
+        "trace_id": { "$ref": "#/$defs/id" },
+        "task_id": { "$ref": "#/$defs/id" },
+        "node_id": { "$ref": "#/$defs/id" },
+        "role_id": { "$ref": "#/$defs/id" },
+        "status": { "type": "string", "minLength": 1 },
+        "source": { "enum": ["real-host", "local-verified"] },
+        "usage": { "$ref": "#/$defs/usage" }
+      },
+      "additionalProperties": true
+    }
+  }
+}

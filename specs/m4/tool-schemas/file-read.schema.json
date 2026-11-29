@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Workspace file read tool",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["path"],
+  "properties": {
+    "path": { "type": "string", "minLength": 1 },
+    "expected_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "max_bytes": { "type": "integer", "minimum": 1, "maximum": 300000 }
+  }
+}

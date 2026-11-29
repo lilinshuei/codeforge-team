@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   structure:
-    name: 结构与隐私校验
+    name: 结构、镜像与隐私校验
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -19,7 +19,11 @@ jobs:
         with:
           python-version: "3.x"
 
-      - name: Validate skill, roster and privacy
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate skill, runtime mirrors and privacy
         run: |
           python - <<'PY'
           import json
@@ -30,10 +34,13 @@ jobs:
           root = pathlib.Path(".")
           errors = []
 
-          team = json.loads((root / "references/team.json").read_text(encoding="utf-8"))
+          team = json.loads((root / "team.json").read_text(encoding="utf-8"))
+          mirror = json.loads((root / "references/team.json").read_text(encoding="utf-8"))
+          if team != mirror:
+              errors.append("team.json and references/team.json differ")
+
           members = team.get("members", [])
           ids = [m.get("id") for m in members]
-
           if len(ids) != 40:
               errors.append(f"expected 40 roles, got {len(ids)}")
           if len(ids) != len(set(ids)):
@@ -41,42 +48,86 @@ jobs:
 
           groups = {g["id"] for g in team.get("groups", [])}
           for m in members:
-              if not (root / "references/agents" / f'{m.get("id")}.md').exists():
-                  errors.append(f'missing agent file: {m.get("id")}')
+              role_id = m.get("id")
+              runtime_agent = root / "agents" / f"{role_id}.md"
+              skill_agent = root / "references/agents" / f"{role_id}.md"
+              if not runtime_agent.exists():
+                  errors.append(f"missing runtime agent: {role_id}")
+              if not skill_agent.exists():
+                  errors.append(f"missing skill agent: {role_id}")
+              if runtime_agent.exists() and skill_agent.exists() and runtime_agent.read_bytes() != skill_agent.read_bytes():
+                  errors.append(f"agent mirror differs: {role_id}")
               if m.get("reports_to") is not None and m["reports_to"] not in ids:
-                  errors.append(f'{m.get("id")}: unknown reports_to')
+                  errors.append(f"{role_id}: unknown reports_to")
               if m.get("group") not in groups and m.get("group") != "executive":
-                  errors.append(f'{m.get("id")}: unknown group {m.get("group")}')
+                  errors.append(f"{role_id}: unknown group {m.get('group')}")
+
+          if (root / "ONBOARDING.md").read_bytes() != (root / "references/ONBOARDING.md").read_bytes():
+              errors.append("ONBOARDING.md mirror differs")
+          for protocol_file in (root / "protocol").rglob("*"):
+              if protocol_file.is_file():
+                  rel = protocol_file.relative_to(root)
+                  mirror_file = root / "references" / rel
+                  if not mirror_file.exists() or protocol_file.read_bytes() != mirror_file.read_bytes():
+                      errors.append(f"protocol mirror differs: {rel}")
 
           skill = (root / "SKILL.md").read_text(encoding="utf-8")
           if not skill.startswith("---"):
               errors.append("SKILL.md missing frontmatter")
           else:
               fm = skill.split("---", 2)[1]
-              for key in ("name:", "description:"):
+              for key in ("name:", "version:", "author:", "description:"):
                   if key not in fm:
                       errors.append(f"SKILL.md frontmatter missing {key}")
+              if "version: 3.0.0" not in fm:
+                  errors.append("SKILL.md version must be 3.0.0")
 
-          scanned = [root / "SKILL.md", *root.glob("README*.md")]
-          scanned += [p for d in ("references", "docs", "examples", "assets") for p in (root / d).rglob("*") if p.is_file()]
+          package = json.loads((root / "package.json").read_text(encoding="utf-8"))
+          if package.get("version") != "3.0.0":
+              errors.append("package.json version must be 3.0.0")
+          if team.get("version") != "3.0.0":
+              errors.append("team.json version must be 3.0.0")
 
-          forbidden = re.compile(r"C:\\Users|/Users/[A-Za-z0-9._-]|@qq\.com|sk-[A-Za-z0-9]{16,}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}")
+          for required in ["agents", "protocol", "specs", "tools", "references/specs", "references/m4", "docs/COMPATIBILITY.md", "docs/COMPATIBILITY.zh-CN.md"]:
+              if not (root / required).exists():
+                  errors.append(f"missing required path: {required}")
+
+          for json_file in list((root / "specs").rglob("*.json")) + list((root / "references").rglob("*.json")):
+              try:
+                  json.loads(json_file.read_text(encoding="utf-8"))
+              except Exception as exc:
+                  errors.append(f"invalid JSON {json_file}: {exc}")
+
+          scanned = [root / "SKILL.md", root / "SECURITY.md", root / "CHANGELOG.md", root / "ONBOARDING.md", root / "team.json", root / "package.json", *root.glob("README*.md")]
+          for directory in ("agents", "protocol", "specs", "tools", "references", "docs", "examples", "assets"):
+              scanned += [p for p in (root / directory).rglob("*") if p.is_file()]
+
+          forbidden = re.compile(r"C:\\Users|/Users/[A-Za-z0-9._-]|[E-F]:[\\/]|@qq\.com|@gmail\.com|@outlook\.com|sk-[A-Za-z0-9]{16,}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----")
           for p in scanned:
-              if p.suffix.lower() not in {".md", ".json", ".yml", ".yaml", ".svg", ".txt"}:
+              if p.suffix.lower() not in {".md", ".json", ".yml", ".yaml", ".svg", ".txt", ".mjs", ".js", ".csv"}:
                   continue
               text = p.read_text(encoding="utf-8", errors="ignore")
               for match in forbidden.finditer(text):
                   errors.append(f"{p}: forbidden pattern {match.group(0)[:16]}...")
-              if len(text.encode("utf-8")) > 400_000:
+              limit = 2_000_000 if "context-index" in p.name else 400_000
+              if len(text.encode("utf-8")) > limit:
                   errors.append(f"{p}: file too large")
 
-          admin = (root / "references/team.json").read_text(encoding="utf-8")
-          if '"email"' in admin:
+          if '"email"' in (root / "team.json").read_text(encoding="utf-8"):
               errors.append("team.json must not contain an email field")
 
           if errors:
               print("\n".join(f"- {e}" for e in errors))
               sys.exit(1)
 
-          print(f"OK: {len(ids)} roles, {len(groups)} groups, no private patterns found")
+          print(f"OK: {len(ids)} roles, {len(groups)} groups, mirrors synced, no private patterns found")
           PY
+
+      - name: Validate source tree
+        run: node tools/validate-source.mjs
+
+      - name: Check JavaScript syntax
+        run: |
+          for f in lib/*.js tools/*.mjs; do
+            node --check "$f"
+          done

@@ -1,0 +1,44 @@
+{
+  "schema": "codeforge.sandbox-policy/v2",
+  "version": "2.0.0",
+  "milestone": "M3",
+  "description": "M3 策略级沙箱：沿用 M2 白名单与审计，使用独立工作区根与审计文件；仍不提供 OS 级文件/网络隔离。",
+  "allowed_commands": ["node"],
+  "denied_commands": [
+    "bash",
+    "sh",
+    "cmd",
+    "cmd.exe",
+    "powershell",
+    "powershell.exe",
+    "pwsh",
+    "curl",
+    "wget",
+    "ssh",
+    "scp",
+    "git",
+    "python",
+    "py",
+    "npm",
+    "npx"
+  ],
+  "allowed_env": ["PATH", "SYSTEMROOT", "COMSPEC", "TEMP", "TMP", "NODE_PATH", "PATHEXT"],
+  "max_timeout_ms": 5000,
+  "default_timeout_ms": 3000,
+  "max_output_bytes": 65536,
+  "allow_network": false,
+  "workspace_root": "state/m3/workspaces",
+  "audit_file": "state/m3/audit/sandbox.jsonl",
+  "argument_rules": [
+    "禁止绝对路径参数",
+    "禁止包含 .. 的路径参数",
+    "禁止 shell 元字符（; | & > < ` $() 等）",
+    "只允许执行工作区内存在的脚本文件"
+  ],
+  "residual_risks": [
+    "被执行的 node 脚本仍可访问工作区外的文件系统；M3 不宣称 OS 隔离",
+    "环境变量白名单减少泄露面，但不能阻止脚本自行读取系统信息",
+    "网络访问未在 OS 层阻断，只通过参数与命令白名单降低风险",
+    "沙箱重试只处理瞬时超时，不能修复无限循环或恶意脚本"
+  ]
+}

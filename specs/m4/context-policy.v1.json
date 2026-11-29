@@ -1,0 +1,37 @@
+{
+  "schema": "codeforge.context-policy/v1",
+  "version": "1.0.0",
+  "milestone": "M4",
+  "work_package": "CF3-WP1/WP2",
+  "description": "上下文块按来源、敏感度、TTL、可见度和钉住规则管理；查询感知组装时强制文件不参与相关性淘汰。",
+  "limits": {
+    "max_pack_bytes": 98304,
+    "max_full_chunk_bytes": 65536,
+    "max_long_chunk_bytes": 2048,
+    "max_short_chunk_bytes": 480,
+    "max_selected_chunks": 12,
+    "max_hidden_audit": 12
+  },
+  "visibility": {
+    "full_score": 4,
+    "long_score": 2,
+    "short_score": 1
+  },
+  "path_rules": [
+    { "prefix": "protocol/", "sensitivity": "internal", "pinned": true, "ttl_seconds": null },
+    { "prefix": "specs/", "sensitivity": "internal", "pinned": true, "ttl_seconds": null },
+    { "prefix": "agents/", "sensitivity": "internal", "pinned": false, "ttl_seconds": null },
+    { "prefix": "tools/", "sensitivity": "internal", "pinned": false, "ttl_seconds": null },
+    { "prefix": "handoff/", "sensitivity": "internal", "pinned": false, "ttl_seconds": 86400 },
+    { "prefix": "pilots/", "sensitivity": "internal", "pinned": false, "ttl_seconds": 86400 },
+    { "prefix": "dashboard/", "sensitivity": "internal", "pinned": false, "ttl_seconds": 86400 }
+  ],
+  "restricted_prefixes": [".env", "secrets/", "credentials/", "state/real/"],
+  "rules": [
+    "mandatory 文件必须进入 Context Pack；缺失、过期、哈希不符或未获敏感文件授权时整包 fail-closed。",
+    "pinned 规则片段使用 full 可见度；普通片段按相关度选择 full/long/short，低于阈值只进入隐藏审计。",
+    "full 内容超过单块上限时保留原文哈希并标记 truncated，不把截断内容当成完整证据。",
+    "总预算不足时优先保留 mandatory/pinned，其余块降级为 short；仍无法容纳 mandatory 则整包失败。",
+    "Context Pack 只引用工作区相对路径；符号链接逃逸和哈希不符必须阻断。"
+  ]
+}

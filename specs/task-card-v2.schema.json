@@ -1,0 +1,202 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codeforge.local/schemas/task-card.v2.json",
+  "title": "CodeForge Task Card v2",
+  "description": "任务受理与派活的唯一输入。缺必填字段不得开工。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "task_id",
+    "title",
+    "requester",
+    "objective",
+    "scope",
+    "tier",
+    "tier_score",
+    "dimensions",
+    "deliverables",
+    "acceptance",
+    "constraints",
+    "risks",
+    "routing",
+    "permissions",
+    "evidence_required",
+    "gates",
+    "approval",
+    "status",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "schema": { "const": "codeforge.task-card/v2" },
+    "task_id": { "type": "string", "pattern": "^CF-\\d{4}-\\d{3}$" },
+    "title": { "type": "string", "minLength": 4 },
+    "requester": { "type": "string", "minLength": 2 },
+    "objective": { "type": "string", "minLength": 20 },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["in", "out"],
+      "properties": {
+        "in": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "out": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+      }
+    },
+    "tier": { "enum": ["lite", "standard", "full"] },
+    "tier_score": { "type": "integer", "minimum": 0, "maximum": 18 },
+    "dimensions": { "$ref": "#/$defs/dimensions" },
+    "deliverables": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "acceptance": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "constraints": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "risks": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "deadline": { "type": "string", "format": "date" },
+    "concurrency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["soft_limit", "hard_limit"],
+      "properties": {
+        "soft_limit": { "type": "integer", "minimum": 1, "maximum": 8 },
+        "hard_limit": { "type": "integer", "minimum": 1, "maximum": 8 }
+      }
+    },
+    "token_budget": { "$ref": "#/$defs/tokenBudget" },
+    "handoff": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required", "schema"],
+      "properties": {
+        "required": { "type": "boolean" },
+        "schema": { "const": "codeforge.handoff/v1" },
+        "required_fields": {
+          "type": "array",
+          "items": {
+            "enum": ["decision", "evidence", "changed_files", "risks", "next_action"]
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "routing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lead", "groups", "agents"],
+      "properties": {
+        "lead": { "type": "string" },
+        "groups": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "product-planning",
+              "engineering",
+              "quality-security",
+              "experience-delivery"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "agents": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        }
+      }
+    },
+    "permissions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["allowed", "denied", "requires_approval"],
+      "properties": {
+        "allowed": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "denied": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "requires_approval": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        }
+      }
+    },
+    "evidence_required": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "gates": {
+      "type": "array",
+      "items": { "enum": ["plan", "build", "test", "security", "deliver"] },
+      "uniqueItems": true
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required", "approver", "status"],
+      "properties": {
+        "required": { "type": "boolean" },
+        "approver": { "type": "string" },
+        "status": { "enum": ["not-required", "pending", "approved", "rejected"] }
+      }
+    },
+    "status": {
+      "enum": ["draft", "planned", "running", "blocked", "review", "done", "cancelled"]
+    },
+    "created_at": { "type": "string", "format": "date" },
+    "updated_at": { "type": "string", "format": "date" }
+  },
+  "$defs": {
+    "dimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scope",
+        "parallelism",
+        "deliverable",
+        "risk",
+        "ambiguity",
+        "verification"
+      ],
+      "properties": {
+        "scope": { "$ref": "#/$defs/score" },
+        "parallelism": { "$ref": "#/$defs/score" },
+        "deliverable": { "$ref": "#/$defs/score" },
+        "risk": { "$ref": "#/$defs/score" },
+        "ambiguity": { "$ref": "#/$defs/score" },
+        "verification": { "$ref": "#/$defs/score" }
+      }
+    },
+    "score": { "type": "integer", "minimum": 0, "maximum": 3 },
+    "tokenBudget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["total", "by_stage"],
+      "properties": {
+        "total": { "type": "integer", "minimum": 1000 },
+        "by_stage": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["plan", "build", "gate", "review", "deliver"],
+          "properties": {
+            "plan": { "type": "integer", "minimum": 0 },
+            "build": { "type": "integer", "minimum": 0 },
+            "gate": { "type": "integer", "minimum": 0 },
+            "review": { "type": "integer", "minimum": 0 },
+            "deliver": { "type": "integer", "minimum": 0 }
+          }
+        }
+      }
+    }
+  }
+}

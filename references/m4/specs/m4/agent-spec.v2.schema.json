@@ -1,0 +1,356 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codeforge.local/schemas/agent-spec.v2.m4.json",
+  "title": "CodeForge Agent Specification v2 (M4 compatibility)",
+  "description": "一个可被 Registry、Scheduler 和运行时消费的 Agent 执行单元定义。 M4 副本仅补充 $schema 属性，保持 M0 原 schema 与镜像冻结。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "version",
+    "status",
+    "id",
+    "name",
+    "profession",
+    "group",
+    "reports_to",
+    "mission",
+    "identity",
+    "model",
+    "tools",
+    "workspace",
+    "memory",
+    "resource",
+    "quality",
+    "input_schema",
+    "output_schema",
+    "escalation",
+    "evidence"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schema": {
+      "const": "codeforge.agent-spec/v2"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+(-[A-Za-z0-9.-]+)?$"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "active",
+        "deprecated"
+      ]
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "name": {
+      "$ref": "#/$defs/i18n"
+    },
+    "profession": {
+      "$ref": "#/$defs/i18n"
+    },
+    "group": {
+      "enum": [
+        "executive",
+        "product-planning",
+        "engineering",
+        "quality-security",
+        "experience-delivery"
+      ]
+    },
+    "reports_to": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "mission": {
+      "type": "string",
+      "minLength": 20
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role",
+        "level"
+      ],
+      "properties": {
+        "role": {
+          "type": "string",
+          "minLength": 2
+        },
+        "level": {
+          "enum": [
+            "lead",
+            "senior",
+            "expert",
+            "principal"
+          ]
+        }
+      }
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "primary",
+        "fallbacks"
+      ],
+      "properties": {
+        "primary": {
+          "$ref": "#/$defs/modelClass"
+        },
+        "fallbacks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/modelClass"
+          },
+          "uniqueItems": true
+        },
+        "routing_notes": {
+          "type": "string"
+        }
+      }
+    },
+    "tools": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "allow",
+        "deny",
+        "requires_approval"
+      ],
+      "properties": {
+        "allow": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/tool"
+          },
+          "uniqueItems": true
+        },
+        "deny": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/tool"
+          },
+          "uniqueItems": true
+        },
+        "requires_approval": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/tool"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "workspace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "isolated",
+        "mode"
+      ],
+      "properties": {
+        "isolated": {
+          "type": "boolean"
+        },
+        "mode": {
+          "enum": [
+            "none",
+            "readonly",
+            "docs",
+            "worktree",
+            "worktree-readonly",
+            "sandbox"
+          ]
+        },
+        "write_scope": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "memory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "read",
+        "write"
+      ],
+      "properties": {
+        "read": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/memoryScope"
+          },
+          "uniqueItems": true
+        },
+        "write": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/memoryScope"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cpu_target",
+        "memory_target_mb",
+        "max_minutes"
+      ],
+      "properties": {
+        "cpu_target": {
+          "type": "number",
+          "minimum": 0.1
+        },
+        "memory_target_mb": {
+          "type": "integer",
+          "minimum": 128
+        },
+        "max_minutes": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "required"
+      ],
+      "properties": {
+        "required": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/gate"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "input_schema": {
+      "type": "string",
+      "minLength": 3
+    },
+    "output_schema": {
+      "type": "string",
+      "minLength": 3
+    },
+    "escalation": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "owner": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date"
+    }
+  },
+  "$defs": {
+    "i18n": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "zh",
+        "en"
+      ],
+      "properties": {
+        "zh": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "modelClass": {
+      "enum": [
+        "reasoning",
+        "coding",
+        "high-accuracy",
+        "fast",
+        "multimodal"
+      ]
+    },
+    "tool": {
+      "enum": [
+        "filesystem.read",
+        "filesystem.write",
+        "filesystem.delete",
+        "filesystem.bulk_delete",
+        "terminal",
+        "git",
+        "browser",
+        "network",
+        "docker",
+        "database.read",
+        "database.write",
+        "database.admin",
+        "database.migration",
+        "ci",
+        "deployment.staging",
+        "deployment.production",
+        "secret.read",
+        "secret.write",
+        "script.unknown",
+        "system.settings_change",
+        "task.dispatch",
+        "agent.spawn",
+        "quality.gate"
+      ]
+    },
+    "memoryScope": {
+      "enum": [
+        "task",
+        "agent",
+        "group",
+        "project",
+        "organization",
+        "failure-cases",
+        "patterns"
+      ]
+    },
+    "gate": {
+      "enum": [
+        "plan",
+        "build",
+        "test",
+        "security",
+        "deliver"
+      ]
+    }
+  }
+}

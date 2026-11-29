@@ -1,0 +1,156 @@
+{
+  "schema": "codeforge.synced-specs/v1",
+  "generated_at": "2026-11-10T12:00:00.000Z",
+  "source": "specs/",
+  "target": "adapters/qoder/skills/codeforge-team/references/specs/",
+  "stage": "M1",
+  "files": [
+    {
+      "path": "agent-spec.schema.json",
+      "bytes": 5945,
+      "sha256": "5f1916bafbed9b3d6a7bed2db6b7fe5a75e9643198a9d7159a8b9db858379d3a"
+    },
+    {
+      "path": "agent-registry.schema.json",
+      "bytes": 3769,
+      "sha256": "b30339a13de4008bb16578aa69bf47bf7cfcb3d8d72658ebd55ed8eaecacfb3b"
+    },
+    {
+      "path": "task-card-v2.schema.json",
+      "bytes": 6052,
+      "sha256": "82cd108377760ae6c8a0be955af95c0a9380663323e20c801bb53c8a0fe2296d"
+    },
+    {
+      "path": "task-graph.schema.json",
+      "bytes": 4283,
+      "sha256": "3a66a23b9205de9014c354cfa2a0dce9114a6e402158327c1c3f405fc3bc6c3a"
+    },
+    {
+      "path": "state.schema.json",
+      "bytes": 7437,
+      "sha256": "fcc1fb81db191671cec7c38b6c91c4a346c0aa1fd090201daf74c28bd0c70888"
+    },
+    {
+      "path": "permission-matrix.json",
+      "bytes": 35169,
+      "sha256": "43412a71862e4e9450f3b92ea81aaa44b4fa449c0536590359c2e6c576847eca"
+    },
+    {
+      "path": "permission-matrix.csv",
+      "bytes": 15826,
+      "sha256": "0b5209cca08c8a9092487276ac6b94e746508255ee92b277ea52650fb8fba203"
+    },
+    {
+      "path": "agent-registry.v0.json",
+      "bytes": 28139,
+      "sha256": "fcb022c62edc812526310f96d5dcff652e9c2f46e1a34694fe5ece3f76ab31f3"
+    },
+    {
+      "path": "agent-registry.v1.json",
+      "bytes": 28798,
+      "sha256": "8a9c3fbe012f5304cb0a1e2683e2ab90a55a1c6f8a664b7fee4834322afa3510"
+    },
+    {
+      "path": "baseline-v1.json",
+      "bytes": 4851,
+      "sha256": "dfd99947b3e13d7d1f9a795df56cd255850c404300d983b055809b162a7f29a5"
+    },
+    {
+      "path": "metrics-dictionary.md",
+      "bytes": 7181,
+      "sha256": "b94e6a835c0aef10103db33191e4b8aff8f68af628730c82f80d7b78c7c767a5"
+    },
+    {
+      "path": "metrics-baseline.csv",
+      "bytes": 5859,
+      "sha256": "2838cf492ca111f22ed543208a24a391cd3f3930e44a68e2f40643e888018dcb"
+    },
+    {
+      "path": "qoder-adapter.md",
+      "bytes": 4029,
+      "sha256": "0f4dd2460681e397c8f08d326ba4faa0ec4c617603a51dbace1e9df61e3e69e4"
+    },
+    {
+      "path": "model-routing.v1.json",
+      "bytes": 11077,
+      "sha256": "f4cb3a76e0ccbb46ae7fda57d1a9b51f235cab733b699a336d176fed394c3e0e"
+    },
+    {
+      "path": "agents/codeforge-team-lead.spec.json",
+      "bytes": 2383,
+      "sha256": "3eecd9431d426be5de1f55299de137a2bbda6f19f85b934dfbcd11a69b2d8097"
+    },
+    {
+      "path": "agents/devops-engineer.spec.json",
+      "bytes": 2346,
+      "sha256": "6e2b688a225eb4c239a4a355f250e96cae53e124771a209976d019d7d284aca6"
+    },
+    {
+      "path": "agents/engineering-lead.spec.json",
+      "bytes": 2366,
+      "sha256": "8834aee3e5dc71971f7d79fef5cfd4c37cb1a3fdfbba29d3f8a9d6f5274b7383"
+    },
+    {
+      "path": "agents/experience-delivery-lead.spec.json",
+      "bytes": 2372,
+      "sha256": "732814006dfffb26b2b96ca73bea8376c6c26a66ebc971f5bb13c68d1a19a53b"
+    },
+    {
+      "path": "agents/product-manager.spec.json",
+      "bytes": 2282,
+      "sha256": "4a4f5ef360c03d06bd7c03ca28604bd279bd137e9cd98616aa4959c96fc72602"
+    },
+    {
+      "path": "agents/product-planning-lead.spec.json",
+      "bytes": 2312,
+      "sha256": "f85dce327c9adf9de38b36f977dc10ce9db87e961e4be02f4ee9f37bcebcd7ca"
+    },
+    {
+      "path": "agents/quality-security-lead.spec.json",
+      "bytes": 2368,
+      "sha256": "ffef7a33d58b62f2808a5bb13972ed74eb1666d17221a2c6bd5cf4bcdd9743d1"
+    },
+    {
+      "path": "agents/requirement-analyst.spec.json",
+      "bytes": 2291,
+      "sha256": "cb646ed543304c6c29a58a0b248c953ccb68ed65bd9eed168b4ed74d3c569a40"
+    },
+    {
+      "path": "agents/solution-architect.spec.json",
+      "bytes": 2359,
+      "sha256": "fb622b258264a5f889c531f9c60fc12ea4069c37ad30a79c5c84f36b6b1c2472"
+    },
+    {
+      "path": "agents/test-automation-engineer.spec.json",
+      "bytes": 2379,
+      "sha256": "93645362d2965bc53e43754c1d92aa8a3ffef63279ee59607843d86e3a5da501"
+    },
+    {
+      "path": "examples/state.example.json",
+      "bytes": 4539,
+      "sha256": "004a16f9fa7d22b96a00d1301254b7f944fdeccc842477f734c6a188a0dd811d"
+    },
+    {
+      "path": "examples/task-card.example.json",
+      "bytes": 3283,
+      "sha256": "6462e00143d379d715199f653c81fcdade54d5263bf6564bd60eae2493feb044"
+    },
+    {
+      "path": "examples/task-graph.example.json",
+      "bytes": 6129,
+      "sha256": "2680585a563b44047c83443d6d22791064350ca969fb9183e1239e5e4ecaba84"
+    }
+  ],
+  "counts": {
+    "files": 27,
+    "agent_specs": 10,
+    "schemas": 5,
+    "examples": 3
+  },
+  "notes": [
+    "This is a read-only mirror for the Qoder Skill; edit specs/ and rerun tools/sync-specs.mjs.",
+    "build.mjs runs this mirror automatically after generating adapters.",
+    "M1 has 10 draft agent specs and 30 pending; runtime_ready remains 0.",
+    "Qoder keeps the 1+4 native team plus specialists in the Skill; this mirror does not create 40 native agents."
+  ]
+}

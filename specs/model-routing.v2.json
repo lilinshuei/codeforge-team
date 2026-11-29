@@ -1,0 +1,491 @@
+{
+  "schema": "codeforge.model-routing/v2",
+  "version": "2.0.0",
+  "generated_at": "2026-11-23T08:57:35.422Z",
+  "source_ledger": "upgrade-distribution.csv",
+  "classes": {
+    "reasoning": "复杂拆解、权衡、风险判断与架构决策",
+    "coding": "实现、重构、脚本与流水线",
+    "high-accuracy": "审查、测试判定、门禁与安全结论",
+    "fast": "格式化、摘要、常规编排与文档整理",
+    "multimodal": "视觉、演示、界面与图像相关评审"
+  },
+  "tier_rules": {
+    "lite": {
+      "extra_fallbacks": [
+        "fast"
+      ],
+      "max_retries": 1,
+      "description": "精简档只补快速兜底，不改变角色主模型。"
+    },
+    "standard": {
+      "extra_fallbacks": [],
+      "max_retries": 2,
+      "description": "标准档按角色主模型执行。"
+    },
+    "full": {
+      "extra_fallbacks": [
+        "reasoning"
+      ],
+      "max_retries": 3,
+      "description": "全量档增加推理兜底，但仍不做动态降档。"
+    }
+  },
+  "no_downgrade_roles": [
+    "codeforge-team-lead",
+    "quality-security-lead",
+    "solution-architect",
+    "code-reviewer",
+    "security-code-auditor",
+    "vulnerability-pentester",
+    "release-gatekeeper",
+    "qa-engineer",
+    "test-automation-engineer",
+    "performance-engineer",
+    "accessibility-reviewer",
+    "database-engineer"
+  ],
+  "default_route": {
+    "primary": "reasoning",
+    "fallbacks": [
+      "fast"
+    ]
+  },
+  "role_routes": {
+    "codeforge-team-lead": {
+      "primary": "reasoning",
+      "fallbacks": [
+        "coding",
+        "fast"
+      ],
+      "model_class_zh": "推理",
+      "spec_status": "draft",
+      "source": "agent-spec"
+    },
+    "product-planning-lead": {
+      "primary": "reasoning",
+      "fallbacks": [
+        "fast",
+        "high-accuracy"
+      ],
+      "model_class_zh": "推理",
+      "spec_status": "draft",
+      "source": "agent-spec"
+    },
+    "engineering-lead": {
+      "primary": "coding",
+      "fallbacks": [
+        "reasoning",
+        "high-accuracy"
+      ],
+      "model_class_zh": "编码",
+      "spec_status": "draft",
+      "source": "agent-spec"
+    },
+    "quality-security-lead": {
+      "primary": "reasoning",
+      "fallbacks": [
+        "high-accuracy",
+        "fast"
+      ],
+      "model_class_zh": "推理",
+      "spec_status": "draft",
+      "source": "agent-spec"
+    },
+    "experience-delivery-lead": {
+      "primary": "fast",
+      "fallbacks": [
+        "reasoning",
+        "multimodal"
+      ],
+      "model_class_zh": "快速",
+      "spec_status": "draft",
+      "source": "agent-spec"
+    },
+    "requirement-analyst": {
+      "primary": "reasoning",
+      "fallbacks": [
+        "fast",
+        "high-accuracy"
+      ],
+      "model_class_zh": "推理",
+      "spec_status": "draft",
+      "source": "agent-spec"
+    },
+    "product-manager": {
+      "primary": "reasoning",
+      "fallbacks": [
+        "fast",
+        "high-accuracy"
+      ],
+      "model_class_zh": "推理",
+      "spec_status": "draft",
+      "source": "agent-spec"
+    },
+    "ux-researcher": {
+      "primary": "reasoning",
+      "fallbacks": [
+        "fast",
+        "high-accuracy"
+      ],
+      "model_class_zh": "推理",
+      "spec_status": "pending",
+      "source": "upgrade-distribution"
+    },
+    "interaction-designer": {
+      "primary": "reasoning",
+      "fallbacks": [
+        "fast",
+        "high-accuracy"
+      ],
+      "model_class_zh": "推理",
+      "spec_status": "pending",
+      "source": "upgrade-distribution"
+    },
+    "visual-designer": {
+      "primary": "multimodal",
+      "fallbacks": [
+        "reasoning",
+        "fast"
+      ],
+      "model_class_zh": "多模态",
+      "spec_status": "pending",
+      "source": "upgrade-distribution"
+    },
+    "market-researcher": {
+      "primary": "reasoning",
+      "fallbacks": [
+        "fast",
+        "high-accuracy"
+      ],
+      "model_class_zh": "推理",
+      "spec_status": "pending",
+      "source": "upgrade-distribution"
+    },
+    "product-analyst": {
+      "primary": "high-accuracy",
+      "fallbacks": [
+        "reasoning",
+        "coding"
+      ],
+      "model_class_zh": "高准确",
+      "spec_status": "pending",
+      "source": "upgrade-distribution"
+    },
+    "monetization-strategist": {
+      "primary": "reasoning",
+      "fallbacks": [
+        "fast",
+        "high-accuracy"
+      ],
+      "model_class_zh": "推理",
+      "spec_status": "pending",
+      "source": "upgrade-distribution"
+    },
+    "agile-coach": {
+      "primary": "fast",
+      "fallbacks": [
+        "reasoning"
+      ],
+      "model_class_zh": "快速",
+      "spec_status": "pending",
+      "source": "upgrade-distribution"
+    },
+    "solution-architect": {
+      "primary": "reasoning",
+      "fallbacks": [
+        "coding",
+        "high-accuracy"
+      ],
+      "model_class_zh": "推理",
+      "spec_status": "draft",
+      "source": "agent-spec"
+    },
+    "frontend-engineer": {
+      "primary": "coding",
+      "fallbacks": [
+        "reasoning",
+        "high-accuracy"
+      ],
+      "model_class_zh": "编码",
+      "spec_status": "pending",
+      "source": "upgrade-distribution"
+    },
+    "backend-engineer": {
+      "primary": "coding",
+      "fallbacks": [
+        "reasoning",
+        "high-accuracy"
+      ],
+      "model_class_zh": "编码",
+      "spec_status": "pending",
+      "source": "upgrade-distribution"
+    },
+    "fullstack-prototyper": {
+      "primary": "coding",
+      "fallbacks": [
+        "reasoning",
+        "high-accuracy"
+      ],
+      "model_class_zh": "编码",
+      "spec_status": "pending",
+      "source": "upgrade-distribution"
+    },
+    "database-engineer": {
+      "primary": "coding",
+      "fallbacks": [
+        "reasoning",
+        "high-accuracy"
+      ],
+      "model_class_zh": "编码",
+      "spec_status": "pending",
+      "source": "upgrade-distribution"
+    },
+    "api-integrator": {
+      "primary": "coding",
+      "fallbacks": [
+        "reasoning",
+        "high-accuracy"
+      ],
+      "model_class_zh": "编码",
+      "spec_status": "pending",
+      "source": "upgrade-distribution"
+    },
+    "crossplatform-engineer": {
+      "primary": "coding",
+      "fallbacks": [
+        "reasoning",
+        "high-accuracy"
+      ],
+      "model_class_zh": "编码",
+      "spec_status": "pending",
+      "source": "upgrade-distribution"
+    },
+    "website-builder": {
+      "primary": "coding",
+      "fallbacks": [
+        "reasoning",
+        "high-accuracy"
+      ],
+      "model_class_zh": "编码",
+      "spec_status": "pending",
+      "source": "upgrade-distribution"
+    },
+    "devops-engineer": {
+      "primary": "coding",
+      "fallbacks": [
+        "reasoning",
+        "high-accuracy"
+      ],
+      "model_class_zh": "编码",
+      "spec_status": "draft",
+      "source": "agent-spec"
+    },
+    "code-reviewer": {
+      "primary": "high-accuracy",
+      "fallbacks": [
+        "reasoning",
+        "coding"
+      ],
+      "model_class_zh": "高准确",
+      "spec_status": "pending",
+      "source": "upgrade-distribution"
+    },
+    "refactoring-engineer": {
+      "primary": "coding",
+      "fallbacks": [
+        "reasoning",
+        "high-accuracy"
+      ],
+      "model_class_zh": "编码",
+      "spec_status": "pending",
+      "source": "upgrade-distribution"
+    },
+    "qa-engineer": {
+      "primary": "high-accuracy",
+      "fallbacks": [
+        "reasoning",
+        "coding"
+      ],
+      "model_class_zh": "高准确",
+      "spec_status": "pending",
+      "source": "upgrade-distribution"
+    },
+    "test-automation-engineer": {
+      "primary": "high-accuracy",
+      "fallbacks": [
+        "coding",
+        "reasoning"
+      ],
+      "model_class_zh": "高准确",
+      "spec_status": "draft",
+      "source": "agent-spec"
+    },
+    "security-code-auditor": {
+      "primary": "reasoning",
+      "fallbacks": [
+        "fast",
+        "high-accuracy"
+      ],
+      "model_class_zh": "推理",
+      "spec_status": "pending",
+      "source": "upgrade-distribution"
+    },
+    "vulnerability-pentester": {
+      "primary": "reasoning",
+      "fallbacks": [
+        "fast",
+        "high-accuracy"
+      ],
+      "model_class_zh": "推理",
+      "spec_status": "pending",
+      "source": "upgrade-distribution"
+    },
+    "performance-engineer": {
+      "primary": "high-accuracy",
+      "fallbacks": [
+        "reasoning",
+        "coding"
+      ],
+      "model_class_zh": "高准确",
+      "spec_status": "pending",
+      "source": "upgrade-distribution"
+    },
+    "accessibility-reviewer": {
+      "primary": "high-accuracy",
+      "fallbacks": [
+        "reasoning",
+        "coding"
+      ],
+      "model_class_zh": "高准确",
+      "spec_status": "pending",
+      "source": "upgrade-distribution"
+    },
+    "release-gatekeeper": {
+      "primary": "high-accuracy",
+      "fallbacks": [
+        "reasoning",
+        "coding"
+      ],
+      "model_class_zh": "高准确",
+      "spec_status": "pending",
+      "source": "upgrade-distribution"
+    },
+    "ui-implementation-engineer": {
+      "primary": "multimodal",
+      "fallbacks": [
+        "reasoning",
+        "fast"
+      ],
+      "model_class_zh": "多模态",
+      "spec_status": "pending",
+      "source": "upgrade-distribution"
+    },
+    "creative-motion-engineer": {
+      "primary": "coding",
+      "fallbacks": [
+        "reasoning",
+        "high-accuracy"
+      ],
+      "model_class_zh": "编码",
+      "spec_status": "pending",
+      "source": "upgrade-distribution"
+    },
+    "data-viz-engineer": {
+      "primary": "coding",
+      "fallbacks": [
+        "reasoning",
+        "high-accuracy"
+      ],
+      "model_class_zh": "编码",
+      "spec_status": "pending",
+      "source": "upgrade-distribution"
+    },
+    "technical-writer": {
+      "primary": "fast",
+      "fallbacks": [
+        "reasoning"
+      ],
+      "model_class_zh": "快速",
+      "spec_status": "pending",
+      "source": "upgrade-distribution"
+    },
+    "delivery-manager": {
+      "primary": "fast",
+      "fallbacks": [
+        "reasoning"
+      ],
+      "model_class_zh": "快速",
+      "spec_status": "pending",
+      "source": "upgrade-distribution"
+    },
+    "seo-growth-engineer": {
+      "primary": "fast",
+      "fallbacks": [
+        "reasoning"
+      ],
+      "model_class_zh": "快速",
+      "spec_status": "pending",
+      "source": "upgrade-distribution"
+    },
+    "presentation-designer": {
+      "primary": "multimodal",
+      "fallbacks": [
+        "reasoning",
+        "fast"
+      ],
+      "model_class_zh": "多模态",
+      "spec_status": "pending",
+      "source": "upgrade-distribution"
+    },
+    "customer-success-engineer": {
+      "primary": "fast",
+      "fallbacks": [
+        "reasoning"
+      ],
+      "model_class_zh": "快速",
+      "spec_status": "pending",
+      "source": "upgrade-distribution"
+    }
+  },
+  "notes": "M1 静态路由：角色 -> 模型类只读映射，tier 只追加兜底，不自动降档。动态打分、成本优化与故障切换在 M3。",
+  "milestone": "M3",
+  "source": "specs/model-routing.v1.json",
+  "dynamic": {
+    "health_failure_threshold": 2,
+    "cooldown_checks": 2,
+    "max_attempts": 3,
+    "fallback_requires_reason": true,
+    "no_silent_downgrade": true,
+    "critical_requires_approval": true,
+    "rank": {
+      "fast": 1,
+      "multimodal": 2,
+      "coding": 3,
+      "high-accuracy": 4,
+      "reasoning": 5
+    },
+    "never_downgrade_roles": [
+      "codeforge-team-lead",
+      "quality-security-lead",
+      "solution-architect",
+      "code-reviewer",
+      "security-code-auditor",
+      "vulnerability-pentester",
+      "release-gatekeeper",
+      "qa-engineer",
+      "test-automation-engineer",
+      "performance-engineer",
+      "accessibility-reviewer",
+      "database-engineer"
+    ],
+    "rules": [
+      "primary 健康时只走 primary，不预切换",
+      "连续失败达到 health_failure_threshold 后，primary 标记 unavailable",
+      "非关键角色可以走 fallback，但必须写 fallback 原因",
+      "关键角色走低档 fallback 时 requires_approval=true，不得静默降档",
+      "全部候选不可用时 blocked=true，不伪造成功",
+      "动态路由只改变模型选择，不改变角色、权限或门禁"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "codeforge.tool-catalog/v1",
+  "version": "1.0.0",
+  "milestone": "M4",
+  "work_package": "CF3-WP3",
+  "description": "工具能力先披露一行摘要；只有选中的工具才引用参数 schema 和文档路径。",
+  "capabilities": [
+    { "id": "context.search", "snippet": "按问题检索仓库文件、符号和文档，返回带来源分数的候选。", "keywords": ["search", "retrieval", "context", "检索", "上下文", "文件"], "schema_path": "specs/m4/tool-schemas/context-search.schema.json", "docs_path": "tools/context-engine.mjs" },
+    { "id": "file.read", "snippet": "读取工作区内已批准的文件，并校验路径与 SHA-256。", "keywords": ["read", "file", "source", "读取", "文件", "证据"], "schema_path": "specs/m4/tool-schemas/file-read.schema.json", "docs_path": "tools/runtime-host.mjs" },
+    { "id": "tests.run", "snippet": "在允许的沙箱命令中运行测试并保留退出码与输出证据。", "keywords": ["test", "qa", "verify", "测试", "验证", "回归"], "schema_path": "specs/m4/tool-schemas/tests-run.schema.json", "docs_path": "tools/sandbox-v3.mjs" },
+    { "id": "quality.gate", "snippet": "执行计划、构建、测试、安全和交付五类质量门禁。", "keywords": ["gate", "quality", "security", "门禁", "质量", "安全"], "schema_path": "specs/m4/tool-schemas/quality-gate.schema.json", "docs_path": "tools/quality-gate.mjs" },
+    { "id": "release.gate", "snippet": "核对渗透、依赖、权限、密钥、WCAG、设备和人工审批证据。", "keywords": ["release", "publish", "wcag", "发布", "上线", "可访问性"], "schema_path": "specs/m4/release-evidence.schema.json", "docs_path": "tools/release-gate.mjs" },
+    { "id": "handoff.write", "snippet": "写入任务状态、输出、来源、下一负责人、决策和不确定性。", "keywords": ["handoff", "deliver", "report", "交接", "交付", "汇报"], "schema_path": "specs/handoff.schema.json", "docs_path": "protocol/HANDOFF.md" }
+  ],
+  "limits": { "max_disclosed": 5 },
+  "rules": [
+    "未选中的工具不进入 Context Pack，只保留在目录中供后续查询。",
+    "schema_path 与 docs_path 是引用，不自动把完整 schema 或文档塞入上下文。",
+    "工具摘要不能替代权限检查；执行仍由 Harness 决定。"
+  ]
+}

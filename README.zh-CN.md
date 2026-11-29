@@ -2,20 +2,22 @@
 
 <img src="assets/banner.svg" alt="CodeForge Team — 40-agent software delivery team" width="100%">
 
-# 代码工坊专家团 · CodeForge
+# 代码工坊专家团 · CodeForge 3.0
 
 **一句话需求，交给一支 40 人的软件交付团队。**
 
-从需求到上线，分四组推进：产品规划、工程实现、质量安全、体验交付。
+从需求到上线，分四组推进：产品规划、工程实现、质量安全、体验交付。3.0 新增 M0–M4 规格、上下文引擎、本地运行时工具和 4.0 编排候选。
 
 [![License](https://img.shields.io/badge/license-MIT-2ea44f?style=flat-square)](LICENSE)
+[![Version](https://img.shields.io/badge/version-3.0.0-6f42c1?style=flat-square)](CHANGELOG.md)
 [![npm](https://img.shields.io/npm/v/codeforge-team?style=flat-square)](https://www.npmjs.com/package/codeforge-team)
 [![Agents](https://img.shields.io/badge/agents-40-6f42c1?style=flat-square)](references/team.json)
 [![Skill](https://img.shields.io/badge/format-SKILL.md-0969da?style=flat-square)](SKILL.md)
 [![dsh-plugin](https://img.shields.io/badge/topic-dsh--plugin-1f6feb?style=flat-square)](https://github.com/topics/dsh-plugin)
-[![No Dependencies](https://img.shields.io/badge/dependencies-0-lightgrey?style=flat-square)](#这个仓库里有什么)
+[![No Dependencies](https://img.shields.io/badge/dependencies-0-lightgrey?style=flat-square)](#仓库结构)
+[![Runtime status](https://img.shields.io/badge/runtime_ready-0-lightgrey?style=flat-square)](#运行时状态与边界)
 
-[30 秒上手](#30-秒上手) · [团队名册](#团队名册) · [工作方式](#工作方式) · [English](README.md) · [简体中文](README.zh-CN.md)
+[30 秒上手](#30-秒上手) · [3.0 更新](#30-更新了什么) · [团队名册](#团队名册) · [工作方式](#工作方式) · [兼容性](docs/COMPATIBILITY.zh-CN.md) · [English](README.md) · [简体中文](README.zh-CN.md)
 
 </div>
 
@@ -41,23 +43,21 @@ CodeForge 换了一个思路：**不换模型，换组织。**
 
 ### 1. 安装
 
-**方式 A：从 npm 安装（推荐，一条命令，现在就能用）**
-
-```powershell
-dsh plugin --profile web add codeforge-team
-```
-
-在 DSH 桌面端的「添加插件」窗口里，只填包名 `codeforge-team`，不要粘贴整条命令。
-
-包已发布到 npm registry，命令最短，也不依赖 GitHub 访问。桌面端把 `web` 换成 `desktop`；装完重启 DSH，新会话即可使用。
-
-**方式 B：从 GitHub 安装**
+**方式 A：从 GitHub 安装（3.0 推荐）**
 
 ```powershell
 dsh plugin --profile web add github:lilinshuei/codeforge-team
 ```
 
-想跟最新提交，或 npm 拉取不畅时用这条。
+桌面端把 `web` 换成 `desktop`；装完重启 DSH。这条命令安装 `main` 上当前的 3.0 源码。
+
+**方式 B：从 npm registry 安装**
+
+```powershell
+dsh plugin --profile web add codeforge-team
+```
+
+registry 目前提供的是 **1.0.2**。3.0 还没有发布到 npm，想要新的运行时规格和工具，请用上面的 GitHub 命令。DSH 桌面端的「添加插件」窗口里只填包名，不要粘贴整条命令。
 
 **方式 C：手动复制 Skill**
 
@@ -77,7 +77,7 @@ New-Item -ItemType Directory -Force "$HOME\.dsh\skills" | Out-Null
 Copy-Item -Recurse -Force .\codeforge-team "$HOME\.dsh\skills\"
 ```
 
-最终路径应为 `~/.dsh/skills/codeforge-team/SKILL.md`。只想在单个项目里用，就放到 `<项目根>/.dsh/skills/codeforge-team/`。
+最终路径应为 `~/.dsh/skills/codeforge-team/SKILL.md`。只想在单个项目里用，就放到 `<项目根>/.dsh/skills/codeforge-team/`。Qoder 用户可以把同一个目录复制到 `~/.qoder-cn/skills/codeforge-team`。
 
 ### 2. 自检
 
@@ -102,6 +102,18 @@ Copy-Item -Recurse -Force .\codeforge-team "$HOME\.dsh\skills\"
 【波次】plan: 产品组 4 人 → build: 工程组 5 人 → gate: 质量组 2 人
 【升级】发现 ≥3 组并行或生产风险会自动升档；要立刻全量说“全量启用”
 ```
+
+## 3.0 更新了什么
+
+3.0 保留 40 人组织协议，在外面补上技术骨架：
+
+- **M0–M3 运行时源码** — Registry 版本、Task Graph、Orchestrator、Scheduler、权限门禁、沙箱策略、只读记忆、Checkpoint、Token 预算、质量门禁、自动修复实验、Evaluator、去重和 ROI 台账。
+- **M4 规格** — 宿主请求/响应契约、Context Pack、组织记忆、发布证据、Registry Runtime 和工具 schema。M1 与 M4 规格分别放在 `references/specs/` 和 `references/m4/`，独立版本化。
+- **3.0 上下文引擎** — Context Pack 带来源 SHA-256、敏感度、TTL、可见性和必读文件；必读缺失、哈希过期、未授权或超预算时整体失败。
+- **4.0 编排候选** — 决策账本、安全路由、工作区租约、合并队列、角色生命周期和动态工作单元；只做规划与审计，不自动启动 40 个进程。
+- **公开源码脱敏** — 不含发布者邮箱、本机绝对路径、运行时 state 或发布归档；Skill 镜像与运行时根目录保持同步。
+
+运行时明确标记 `runtime_ready=0`：它是带合成证据的本地技术骨架，不是生产级多 Agent 编排器。详见[运行时状态与边界](#运行时状态与边界)。
 
 ## 团队名册
 
@@ -205,36 +217,72 @@ Copy-Item -Recurse -Force .\codeforge-team "$HOME\.dsh\skills\"
 ```text
 codeforge-team/
 ├── SKILL.md                    # 技能入口：何时用、怎么判档、怎么调度
-├── references/
-│   ├── team.json               # 唯一事实源：组织、阶段、40 人元数据、策略
-│   ├── ONBOARDING.md           # 30 秒上手与常见误解
+├── team.json                   # 运行时唯一事实源
+├── ONBOARDING.md               # 30 秒上手与常见误解
+├── agents/                     # 40 份运行时角色提示词
+├── protocol/                   # 运行时协议
+├── specs/                      # M1/M4 schema、策略与上下文索引
+├── tools/                      # 本地运行时、校验、上下文与治理工具
+├── references/                 # 自包含的 Skill 镜像
+│   ├── team.json
+│   ├── agents/
 │   ├── protocol/
-│   │   ├── ORCHESTRATION.md    # 指挥链、六阶段、任务卡、交付包
-│   │   ├── INTAKE.md           # 六维判档、覆盖规则、升级条件
-│   │   ├── HANDOFF.md          # 交接与打回格式
-│   │   └── RUNTIME-MODES.md    # 原生 / Skill / 角色扮演三种跑法
-│   └── agents/                 # 40 份角色提示词
+│   ├── specs/
+│   └── m4/
+├── lib/index.js                # DSH 插件适配层（零依赖）
+├── cordis.patch.yml            # DSH 挂载声明
 ├── docs/
-│   ├── INSTALL.md              # 各宿主安装与卸载
-│   └── ARCHITECTURE.md         # 组织设计与协议说明
-├── examples/
-│   └── demo.md                 # 一次完整交付的示意
+│   ├── INSTALL.md
+│   ├── ARCHITECTURE.md
+│   ├── COMPATIBILITY.md
+│   └── COMPATIBILITY.zh-CN.md
+├── examples/demo.md
 └── .github/workflows/validate.yml
 ```
 
+运行时根目录和 `references/` 镜像各自保留一份 `team.json`、`agents/`、`protocol/` 和 `ONBOARDING.md`，内容必须一致；CI 会检查两边是否漂移。
+
 ## 兼容性
 
-本仓库是 **Skill（指令层）**，不是运行时插件：不注册工具、不改宿主、不发网络请求。
+CodeForge 3.0 分四种模式运行：自带适配器、手动原生子 Agent、指令兼容、纯提示词角色扮演。
 
-| 宿主 | 推荐模式 | 放置位置 |
+| 级别 | 宿主 | 能得到什么 |
 |---|---|---|
-| DeepSeek Harness | Skill 驱动 / 原生子 Agent | `~/.dsh/skills/` 或 `<项目>/.dsh/skills/` |
-| Qoder | Skill + Agent 工具 | 宿主的用户级或项目级技能目录 |
-| Claude Code | Skill + Task 子代理 | 宿主技能目录 |
-| Codex CLI | 子 Agent / 角色扮演 | 宿主 agents 目录，或直接读 `SKILL.md` |
-| 任意支持 Markdown 的模型 | 单模型角色扮演 | 把 `SKILL.md` 与 `references/` 一起喂入 |
+| **自带适配器** | DeepSeek Harness、Qoder、WorkBuddy、Claude Code、Codex CLI | 可直接安装，或仓库内包含适配器源码 |
+| **手动原生** | ZCode、OpenCode、Kimi Code、Kiro、Google Antigravity、Grok Build、MiniMax Code | 宿主支持自定义 Agent / 子 Agent，需手动导入 Markdown 定义 |
+| **指令兼容** | Gemini CLI | 能遵循协议；原生子 Agent 取决于客户端版本 |
+| **纯提示词** | Grok 聊天、豆包、任意能读 Markdown 的模型 | 串行角色扮演，没有工具执行和真并行 |
 
-没有原生子 Agent 的宿主会退化为串行角色扮演——阶段、门禁、证据链仍然保留，但不会假装并行。
+MiniMax Coding Plan 是模型套餐，不是宿主，应通过 MiniMax Code 或兼容客户端使用。Grok Build 和 Grok 聊天机器人也是不同产品，前者才是编程 Agent 宿主。
+
+本源码发布不附带预构建适配器归档。WorkBuddy、Claude Code、Codex 的适配器源码已包含，但 `tools/build.mjs` 是维护者路径，会读取历史 `dist/` 归档；Skill 和运行时源码不需要它们即可使用。
+
+完整矩阵、配置说明和官方资料见 [docs/COMPATIBILITY.zh-CN.md](docs/COMPATIBILITY.zh-CN.md)（[English](docs/COMPATIBILITY.md)）。
+
+## 运行时工具
+
+在仓库根目录执行：
+
+```bash
+node tools/validate-source.mjs
+node tools/qoder-runtime.mjs status
+node tools/qoder-runtime.mjs summary --root state/qoder
+node tools/qoder-runtime.mjs search --query backend
+node tools/qoder-runtime.mjs context
+node tools/qoder-runtime.mjs evidence-import
+```
+
+`state/` 由本地运行生成，不随仓库发布。`evidence-import` 接收操作者导出的 request/response 证据，不会把本地命令冒充成宿主执行。
+
+## 运行时状态与边界
+
+- `runtime_ready=0`。
+- 试点证据是合成数据或本地生成结果，不是真实 LLM 多 Agent 业务交付。
+- 沙箱是策略白名单层，不是 OS 级隔离。
+- 动态路由使用本地健康数据，不是经过验证的供应商 API 健康状态。
+- 宿主没有提供 usage 时保持 `unavailable` / `null`。
+- 任何模式都不保证 40 个并发 Agent；并发由宿主和账号限制。
+- WorkBuddy 适配器需要 `CODEFORGE_WORKBUDDY_SRC`；客户端导入冒烟仍待验证。
 
 ## 常见问题
 
@@ -249,6 +297,12 @@ codeforge-team/
 
 **为什么打上 `dsh-plugin` 标签？**
 为了在 DeepSeek Harness 生态里被检索到。严格说它是 Skill，不是插件；如果你的市场只收录 `apply(ctx)` 插件，请以 Skill 方式安装。
+
+**3.0 发布到 npm 了吗？**
+还没有。registry 目前是 1.0.2。安装 3.0 请用 `dsh plugin --profile web add github:lilinshuei/codeforge-team`，或直接克隆仓库。
+
+**运行时已经可以生产使用了吗？**
+还没有。`runtime_ready=0`。工具是带合成证据和策略级沙箱的本地技术骨架，不提供 OS 隔离，也没有接入经过验证的 LLM 计费。
 
 **能改成 20 人、或加自己的角色吗？**
 可以。改 `references/team.json`，新增 `references/agents/<id>.md`，保持 `id`、`reports_to`、`group` 一致即可。CI 会检查一致性。

@@ -1,0 +1,42 @@
+{
+  "schema": "codeforge.evaluator-policy/v1",
+  "version": "1.0.0",
+  "milestone": "M3",
+  "description": "Evaluator v1 对任务、角色与成本做可复算评分；无样本的角色保持 null，不用默认分填充。",
+  "weights": {
+    "delivery": 30,
+    "evidence": 20,
+    "efficiency": 20,
+    "reliability": 20,
+    "compliance": 10
+  },
+  "pass_score": 75,
+  "grades": [
+    { "min": 90, "grade": "A" },
+    { "min": 80, "grade": "B" },
+    { "min": 70, "grade": "C" },
+    { "min": 0, "grade": "D" }
+  ],
+  "dimensions": {
+    "delivery": "启用门禁通过率与节点完成率",
+    "evidence": "handoff、检查点、证据哈希与测试结果完整度",
+    "efficiency": "相对全量读取基线的 Token 节省与预算健康度",
+    "reliability": "失败事件、恢复能力与重试次数",
+    "compliance": "权限、安全门禁与审批状态"
+  },
+  "role_scoring": {
+    "inactive_score": null,
+    "sample_fields": [
+      "nodes_done",
+      "gates_passed",
+      "tokens_used",
+      "recovery_cases"
+    ],
+    "rules": [
+      "未参与任何 pilot 的角色返回 score=null 与 samples=0",
+      "角色分只用于改进，不直接用于处罚或自动降档",
+      "角色分必须能追溯到任务节点与证据",
+      "成本维度与质量维度分开报告"
+    ]
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "schema": "codeforge.baseline/v1",
+  "baseline_id": "v1.0.0-2026-11-23",
+  "status": "frozen",
+  "measured_at": "2026-11-23",
+  "method": "仓库盘点 + 协议审阅 + M0 规格校验；运行时指标尚未埋点，统一标记为 unmeasured",
+  "source": {
+    "team_json": "team.json",
+    "ledger": "upgrade-distribution.csv",
+    "specs": "specs/",
+    "adapters": "adapters/",
+    "dist": "dist/"
+  },
+  "facts": {
+    "team_members": 40,
+    "groups": 4,
+    "stages": 6,
+    "roles_with_prompt": 40,
+    "agent_specs_v2": 5,
+    "agent_specs_pending": 35,
+    "permission_matrix_roles": 40,
+    "registry_entries": 40,
+    "runtime_ready_agents": 0,
+    "adapters": 6,
+    "dist_zips": 7,
+    "protocol_docs": 4,
+    "default_concurrency_protocol": 4,
+    "full_tier_planned": 40,
+    "full_tier_concurrent": 0,
+    "pilot_tasks_completed": 0,
+    "automated_quality_gates": 0,
+    "checkpoints_created": 0,
+    "worktrees_created": 0,
+    "metrics_instrumented": 0
+  },
+  "capabilities": {
+    "agent_spec_v2": {
+      "status": "partial",
+      "detail": "5/40 试点 Spec 已起草，schema 已冻结"
+    },
+    "agent_registry": {
+      "status": "schema-only",
+      "detail": "40 人投影已生成；健康、心跳、任务绑定和并发许可未接入"
+    },
+    "orchestrator": {
+      "status": "not-implemented",
+      "detail": "当前由沈砺按组织协议人工编排"
+    },
+    "task_graph": {
+      "status": "schema-only",
+      "detail": "schema 与示例已就绪；解析器和调度器未实现"
+    },
+    "scheduler": {
+      "status": "not-implemented",
+      "detail": "无 Ready/Wait/Blocked 队列"
+    },
+    "model_router": {
+      "status": "not-implemented",
+      "detail": "模型档已分配到角色，路由与 fallback 未实现"
+    },
+    "memory": {
+      "status": "not-implemented",
+      "detail": "记忆域已定义，存储与检索未实现"
+    },
+    "permission_system": {
+      "status": "baseline-defined",
+      "detail": "40 角色 allow/deny/requires_approval 已生成；运行时拦截未实现"
+    },
+    "worktree": {
+      "status": "not-implemented",
+      "detail": "工作树策略已定义，管理器未实现"
+    },
+    "sandbox": {
+      "status": "not-implemented",
+      "detail": "仅定义权限边界，未提供进程/网络/文件系统隔离"
+    },
+    "state_checkpoint": {
+      "status": "schema-only",
+      "detail": "状态 schema 与示例已就绪；持久化与恢复未实现"
+    },
+    "quality_gate": {
+      "status": "manual",
+      "detail": "门禁靠协议和人工验收，无自动门禁服务"
+    },
+    "observability": {
+      "status": "not-implemented",
+      "detail": "无 dashboard、trace、token/CPU/RAM 采集"
+    },
+    "evaluator": {
+      "status": "not-implemented",
+      "detail": "无 Agent 评分与返工统计"
+    }
+  },
+  "unmeasured": [
+    {
+      "metric_id": "task.cycle_time_minutes",
+      "reason": "尚未跑完 5 个试点任务",
+      "collect_in": "M1"
+    },
+    {
+      "metric_id": "quality.first_pass_rate",
+      "reason": "无自动门禁结果",
+      "collect_in": "M3"
+    },
+    {
+      "metric_id": "quality.rework_rate",
+      "reason": "无回退/返工记录",
+      "collect_in": "M3"
+    },
+    {
+      "metric_id": "agent.token_cost_usd",
+      "reason": "宿主未统一上报 token 与费用",
+      "collect_in": "M1"
+    },
+    {
+      "metric_id": "agent.self_reported_vs_verified",
+      "reason": "尚无“自报完成 vs 证据验收”对照",
+      "collect_in": "M1"
+    },
+    {
+      "metric_id": "runtime.cpu_pct",
+      "reason": "无运行时采集",
+      "collect_in": "M2"
+    },
+    {
+      "metric_id": "runtime.ram_mb",
+      "reason": "无运行时采集",
+      "collect_in": "M2"
+    },
+    {
+      "metric_id": "runtime.api_concurrency_used",
+      "reason": "无模型网关配额采集",
+      "collect_in": "M2"
+    },
+    {
+      "metric_id": "runtime.recovery_time_seconds",
+      "reason": "无 checkpoint 与恢复演练",
+      "collect_in": "M2"
+    },
+    {
+      "metric_id": "org.registry_drift_count",
+      "reason": "Registry 尚未接入 team.json 的 CI 校验",
+      "collect_in": "M1"
+    }
+  ],
+  "collection_plan": {
+    "pilot_tasks": 5,
+    "pilot_stage": "M1",
+    "timestamps": "任务卡 created_at / 节点 started_at / ended_at / 门禁结论时间",
+    "tokens": "宿主 usage 日志；无日志时标记 unmeasured，不估算",
+    "resources": "OS 采样与容器统计；按 Agent 与任务聚合",
+    "evidence_rule": "没有原始日志/报告/截图/命令输出的“完成”不计入基线"
+  },
+  "notes": [
+    "本基线只冻结事实和缺口，不把规划值当已实现值。",
+    "5 份试点 Spec 是 draft，不是 active。",
+    "40 人全量是计划口径；当前并发承诺仍为 4。"
+  ]
+}

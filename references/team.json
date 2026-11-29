@@ -1,7 +1,7 @@
 {
   "schema": "codeforge.agent-team/v1",
   "id": "codeforge-team",
-  "version": "1.0.0",
+  "version": "3.0.0",
   "name": {
     "en": "CodeForge Expert Team",
     "zh": "代码工坊专家团"
@@ -11,7 +11,7 @@
     "zh": "40位专家分四组协作，覆盖产品规划、工程实现、质量安全与体验交付，从需求到上线交付可运行软件。"
   },
   "author": {
-    "name": "lilinshuei",
+    "name": "李临水",
     "url": "https://github.com/lilinshuei"
   },
   "license": "MIT",

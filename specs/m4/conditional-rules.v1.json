@@ -1,0 +1,24 @@
+{
+  "schema": "codeforge.conditional-rules/v1",
+  "version": "1.0.0",
+  "milestone": "M4",
+  "work_package": "CF3-WP3",
+  "description": "规则按角色、阶段和路径条件加载；命中后的规则钉住，不参与普通压缩。",
+  "rules": [
+    { "id": "always-evidence", "when": { "all": true }, "paths": ["protocol/HANDOFF.md", "specs/m4/context-policy.v1.json"], "pinned": true },
+    { "id": "plan-intake", "when": { "stages": ["plan"] }, "paths": ["protocol/INTAKE.md", "specs/task-card-v2.schema.json"], "pinned": true },
+    { "id": "build-concurrency", "when": { "stages": ["build"] }, "paths": ["specs/concurrency-policy.v2.json", "tools/scheduler.mjs"], "pinned": true },
+    { "id": "gate-quality", "when": { "stages": ["gate", "review"] }, "paths": ["specs/quality-gate-policy.v1.json", "tools/quality-gate.mjs"], "pinned": true },
+    { "id": "deliver-handoff", "when": { "stages": ["deliver", "review"] }, "paths": ["protocol/HANDOFF.md", "specs/handoff.schema.json"], "pinned": true },
+    { "id": "frontend-rules", "when": { "roles": ["frontend-engineer", "ui-implementation-engineer", "website-builder", "creative-motion-engineer"] }, "paths": ["protocol/context/frontend.md"], "pinned": true },
+    { "id": "backend-rules", "when": { "roles": ["backend-engineer", "fullstack-prototyper", "api-integrator", "database-engineer"] }, "paths": ["protocol/context/backend.md"], "pinned": true },
+    { "id": "security-rules", "when": { "roles": ["security-code-auditor", "vulnerability-pentester", "quality-security-lead", "release-gatekeeper"] }, "paths": ["protocol/context/security.md"], "pinned": true },
+    { "id": "delivery-rules", "when": { "roles": ["delivery-manager", "technical-writer", "experience-delivery-lead", "release-gatekeeper"] }, "paths": ["protocol/context/delivery.md"], "pinned": true },
+    { "id": "billing-path", "when": { "path_prefixes": ["billing/", "src/billing/"] }, "paths": ["protocol/context/backend.md", "protocol/context/security.md"], "pinned": true }
+  ],
+  "rules_of_use": [
+    "条件规则只增加当前任务必须看到的材料，不扩大角色写权限。",
+    "命中规则的文件缺失时 Context Pack 失败，防止静默丢规则。",
+    "普通技能文档可以按需加载；pinned 规则必须全文进入上下文。"
+  ]
+}

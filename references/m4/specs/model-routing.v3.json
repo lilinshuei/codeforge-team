@@ -1,0 +1,496 @@
+{
+  "schema": "codeforge.model-routing/v3",
+  "version": "2.1.0",
+  "generated_at": "2026-11-24T05:08:31.439Z",
+  "source_ledger": "upgrade-distribution.csv",
+  "classes": {
+    "reasoning": "复杂拆解、权衡、风险判断与架构决策",
+    "coding": "实现、重构、脚本与流水线",
+    "high-accuracy": "审查、测试判定、门禁与安全结论",
+    "fast": "格式化、摘要、常规编排与文档整理",
+    "multimodal": "视觉、演示、界面与图像相关评审"
+  },
+  "tier_rules": {
+    "lite": {
+      "extra_fallbacks": [
+        "fast"
+      ],
+      "max_retries": 1,
+      "description": "精简档只补快速兜底，不改变角色主模型。"
+    },
+    "standard": {
+      "extra_fallbacks": [],
+      "max_retries": 2,
+      "description": "标准档按角色主模型执行。"
+    },
+    "full": {
+      "extra_fallbacks": [
+        "reasoning"
+      ],
+      "max_retries": 3,
+      "description": "全量档增加推理兜底，但仍不做动态降档。"
+    }
+  },
+  "no_downgrade_roles": [
+    "codeforge-team-lead",
+    "quality-security-lead",
+    "solution-architect",
+    "code-reviewer",
+    "security-code-auditor",
+    "vulnerability-pentester",
+    "release-gatekeeper",
+    "qa-engineer",
+    "test-automation-engineer",
+    "performance-engineer",
+    "accessibility-reviewer",
+    "database-engineer"
+  ],
+  "default_route": {
+    "primary": "reasoning",
+    "fallbacks": [
+      "fast"
+    ]
+  },
+  "role_routes": {
+    "codeforge-team-lead": {
+      "primary": "reasoning",
+      "fallbacks": [
+        "coding",
+        "fast"
+      ],
+      "model_class_zh": "推理",
+      "spec_status": "draft",
+      "source": "agent-spec"
+    },
+    "product-planning-lead": {
+      "primary": "reasoning",
+      "fallbacks": [
+        "fast",
+        "high-accuracy"
+      ],
+      "model_class_zh": "推理",
+      "spec_status": "draft",
+      "source": "agent-spec"
+    },
+    "engineering-lead": {
+      "primary": "coding",
+      "fallbacks": [
+        "reasoning",
+        "high-accuracy"
+      ],
+      "model_class_zh": "编码",
+      "spec_status": "draft",
+      "source": "agent-spec"
+    },
+    "quality-security-lead": {
+      "primary": "reasoning",
+      "fallbacks": [
+        "high-accuracy",
+        "fast"
+      ],
+      "model_class_zh": "推理",
+      "spec_status": "draft",
+      "source": "agent-spec"
+    },
+    "experience-delivery-lead": {
+      "primary": "fast",
+      "fallbacks": [
+        "reasoning",
+        "multimodal"
+      ],
+      "model_class_zh": "快速",
+      "spec_status": "draft",
+      "source": "agent-spec"
+    },
+    "requirement-analyst": {
+      "primary": "reasoning",
+      "fallbacks": [
+        "fast",
+        "high-accuracy"
+      ],
+      "model_class_zh": "推理",
+      "spec_status": "draft",
+      "source": "agent-spec"
+    },
+    "product-manager": {
+      "primary": "reasoning",
+      "fallbacks": [
+        "fast",
+        "high-accuracy"
+      ],
+      "model_class_zh": "推理",
+      "spec_status": "draft",
+      "source": "agent-spec"
+    },
+    "ux-researcher": {
+      "primary": "reasoning",
+      "fallbacks": [
+        "fast",
+        "high-accuracy"
+      ],
+      "model_class_zh": "推理",
+      "spec_status": "draft",
+      "source": "agent-spec"
+    },
+    "interaction-designer": {
+      "primary": "reasoning",
+      "fallbacks": [
+        "fast",
+        "high-accuracy"
+      ],
+      "model_class_zh": "推理",
+      "spec_status": "draft",
+      "source": "agent-spec"
+    },
+    "visual-designer": {
+      "primary": "multimodal",
+      "fallbacks": [
+        "reasoning",
+        "fast"
+      ],
+      "model_class_zh": "多模态",
+      "spec_status": "draft",
+      "source": "agent-spec"
+    },
+    "market-researcher": {
+      "primary": "reasoning",
+      "fallbacks": [
+        "fast",
+        "high-accuracy"
+      ],
+      "model_class_zh": "推理",
+      "spec_status": "draft",
+      "source": "agent-spec"
+    },
+    "product-analyst": {
+      "primary": "high-accuracy",
+      "fallbacks": [
+        "coding",
+        "reasoning"
+      ],
+      "model_class_zh": "高准确",
+      "spec_status": "draft",
+      "source": "agent-spec"
+    },
+    "monetization-strategist": {
+      "primary": "reasoning",
+      "fallbacks": [
+        "fast",
+        "high-accuracy"
+      ],
+      "model_class_zh": "推理",
+      "spec_status": "draft",
+      "source": "agent-spec"
+    },
+    "agile-coach": {
+      "primary": "fast",
+      "fallbacks": [
+        "reasoning",
+        "multimodal"
+      ],
+      "model_class_zh": "快速",
+      "spec_status": "draft",
+      "source": "agent-spec"
+    },
+    "solution-architect": {
+      "primary": "reasoning",
+      "fallbacks": [
+        "coding",
+        "high-accuracy"
+      ],
+      "model_class_zh": "推理",
+      "spec_status": "draft",
+      "source": "agent-spec"
+    },
+    "frontend-engineer": {
+      "primary": "coding",
+      "fallbacks": [
+        "reasoning",
+        "high-accuracy"
+      ],
+      "model_class_zh": "编码",
+      "spec_status": "draft",
+      "source": "agent-spec"
+    },
+    "backend-engineer": {
+      "primary": "coding",
+      "fallbacks": [
+        "reasoning",
+        "high-accuracy"
+      ],
+      "model_class_zh": "编码",
+      "spec_status": "draft",
+      "source": "agent-spec"
+    },
+    "fullstack-prototyper": {
+      "primary": "coding",
+      "fallbacks": [
+        "reasoning",
+        "high-accuracy"
+      ],
+      "model_class_zh": "编码",
+      "spec_status": "draft",
+      "source": "agent-spec"
+    },
+    "database-engineer": {
+      "primary": "coding",
+      "fallbacks": [
+        "reasoning",
+        "high-accuracy"
+      ],
+      "model_class_zh": "编码",
+      "spec_status": "draft",
+      "source": "agent-spec"
+    },
+    "api-integrator": {
+      "primary": "coding",
+      "fallbacks": [
+        "reasoning",
+        "high-accuracy"
+      ],
+      "model_class_zh": "编码",
+      "spec_status": "draft",
+      "source": "agent-spec"
+    },
+    "crossplatform-engineer": {
+      "primary": "coding",
+      "fallbacks": [
+        "reasoning",
+        "high-accuracy"
+      ],
+      "model_class_zh": "编码",
+      "spec_status": "draft",
+      "source": "agent-spec"
+    },
+    "website-builder": {
+      "primary": "coding",
+      "fallbacks": [
+        "reasoning",
+        "high-accuracy"
+      ],
+      "model_class_zh": "编码",
+      "spec_status": "draft",
+      "source": "agent-spec"
+    },
+    "devops-engineer": {
+      "primary": "coding",
+      "fallbacks": [
+        "reasoning",
+        "high-accuracy"
+      ],
+      "model_class_zh": "编码",
+      "spec_status": "draft",
+      "source": "agent-spec"
+    },
+    "code-reviewer": {
+      "primary": "high-accuracy",
+      "fallbacks": [
+        "coding",
+        "reasoning"
+      ],
+      "model_class_zh": "高准确",
+      "spec_status": "draft",
+      "source": "agent-spec"
+    },
+    "refactoring-engineer": {
+      "primary": "coding",
+      "fallbacks": [
+        "reasoning",
+        "high-accuracy"
+      ],
+      "model_class_zh": "编码",
+      "spec_status": "draft",
+      "source": "agent-spec"
+    },
+    "qa-engineer": {
+      "primary": "high-accuracy",
+      "fallbacks": [
+        "coding",
+        "reasoning"
+      ],
+      "model_class_zh": "高准确",
+      "spec_status": "draft",
+      "source": "agent-spec"
+    },
+    "test-automation-engineer": {
+      "primary": "high-accuracy",
+      "fallbacks": [
+        "coding",
+        "reasoning"
+      ],
+      "model_class_zh": "高准确",
+      "spec_status": "draft",
+      "source": "agent-spec"
+    },
+    "security-code-auditor": {
+      "primary": "reasoning",
+      "fallbacks": [
+        "fast",
+        "high-accuracy"
+      ],
+      "model_class_zh": "推理",
+      "spec_status": "draft",
+      "source": "agent-spec"
+    },
+    "vulnerability-pentester": {
+      "primary": "reasoning",
+      "fallbacks": [
+        "fast",
+        "high-accuracy"
+      ],
+      "model_class_zh": "推理",
+      "spec_status": "draft",
+      "source": "agent-spec"
+    },
+    "performance-engineer": {
+      "primary": "high-accuracy",
+      "fallbacks": [
+        "coding",
+        "reasoning"
+      ],
+      "model_class_zh": "高准确",
+      "spec_status": "draft",
+      "source": "agent-spec"
+    },
+    "accessibility-reviewer": {
+      "primary": "high-accuracy",
+      "fallbacks": [
+        "coding",
+        "reasoning"
+      ],
+      "model_class_zh": "高准确",
+      "spec_status": "draft",
+      "source": "agent-spec"
+    },
+    "release-gatekeeper": {
+      "primary": "high-accuracy",
+      "fallbacks": [
+        "coding",
+        "reasoning"
+      ],
+      "model_class_zh": "高准确",
+      "spec_status": "draft",
+      "source": "agent-spec"
+    },
+    "ui-implementation-engineer": {
+      "primary": "multimodal",
+      "fallbacks": [
+        "reasoning",
+        "fast"
+      ],
+      "model_class_zh": "多模态",
+      "spec_status": "draft",
+      "source": "agent-spec"
+    },
+    "creative-motion-engineer": {
+      "primary": "coding",
+      "fallbacks": [
+        "reasoning",
+        "high-accuracy"
+      ],
+      "model_class_zh": "编码",
+      "spec_status": "draft",
+      "source": "agent-spec"
+    },
+    "data-viz-engineer": {
+      "primary": "coding",
+      "fallbacks": [
+        "reasoning",
+        "high-accuracy"
+      ],
+      "model_class_zh": "编码",
+      "spec_status": "draft",
+      "source": "agent-spec"
+    },
+    "technical-writer": {
+      "primary": "fast",
+      "fallbacks": [
+        "reasoning",
+        "multimodal"
+      ],
+      "model_class_zh": "快速",
+      "spec_status": "draft",
+      "source": "agent-spec"
+    },
+    "delivery-manager": {
+      "primary": "fast",
+      "fallbacks": [
+        "reasoning",
+        "multimodal"
+      ],
+      "model_class_zh": "快速",
+      "spec_status": "draft",
+      "source": "agent-spec"
+    },
+    "seo-growth-engineer": {
+      "primary": "fast",
+      "fallbacks": [
+        "reasoning",
+        "multimodal"
+      ],
+      "model_class_zh": "快速",
+      "spec_status": "draft",
+      "source": "agent-spec"
+    },
+    "presentation-designer": {
+      "primary": "multimodal",
+      "fallbacks": [
+        "reasoning",
+        "fast"
+      ],
+      "model_class_zh": "多模态",
+      "spec_status": "draft",
+      "source": "agent-spec"
+    },
+    "customer-success-engineer": {
+      "primary": "fast",
+      "fallbacks": [
+        "reasoning",
+        "multimodal"
+      ],
+      "model_class_zh": "快速",
+      "spec_status": "draft",
+      "source": "agent-spec"
+    }
+  },
+  "notes": "M4 路由 v3：40/40 角色均由 Agent Spec 提供主模型与 fallback；动态规则沿用 v2，runtime_ready 仍为 0。",
+  "milestone": "M4",
+  "source": "specs/m4/ + specs/agents/ + upgrade-distribution.csv",
+  "dynamic": {
+    "health_failure_threshold": 2,
+    "cooldown_checks": 2,
+    "max_attempts": 3,
+    "fallback_requires_reason": true,
+    "no_silent_downgrade": true,
+    "critical_requires_approval": true,
+    "rank": {
+      "fast": 1,
+      "multimodal": 2,
+      "coding": 3,
+      "high-accuracy": 4,
+      "reasoning": 5
+    },
+    "never_downgrade_roles": [
+      "codeforge-team-lead",
+      "quality-security-lead",
+      "solution-architect",
+      "code-reviewer",
+      "security-code-auditor",
+      "vulnerability-pentester",
+      "release-gatekeeper",
+      "qa-engineer",
+      "test-automation-engineer",
+      "performance-engineer",
+      "accessibility-reviewer",
+      "database-engineer"
+    ],
+    "rules": [
+      "primary 健康时只走 primary，不预切换",
+      "连续失败达到 health_failure_threshold 后，primary 标记 unavailable",
+      "非关键角色可以走 fallback，但必须写 fallback 原因",
+      "关键角色走低档 fallback 时 requires_approval=true，不得静默降档",
+      "全部候选不可用时 blocked=true，不伪造成功",
+      "动态路由只改变模型选择，不改变角色、权限或门禁"
+    ]
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "schema": "codeforge.auto-repair-policy/v1",
+  "version": "1.0.0",
+  "milestone": "M3",
+  "description": "自动修复只处理可复现的运行时故障；权限、预算、范围与审批不得被自动修复绕过。",
+  "max_attempts": 2,
+  "faults": [
+    {
+      "id": "orphan_running",
+      "label": "孤儿运行节点",
+      "detect": "state 中存在 running 节点，但调度器已无活动执行者",
+      "strategy": "force_resume_then_requeue",
+      "repair": "resume --force 标记 blocked，requeue 后重新派发并完成",
+      "automatic": true
+    },
+    {
+      "id": "missing_checkpoint",
+      "label": "节点检查点缺失",
+      "detect": "done 节点没有 node-<id> 检查点或文件不存在",
+      "strategy": "recreate_checkpoint",
+      "repair": "依据节点状态和证据哈希重建检查点",
+      "automatic": true
+    },
+    {
+      "id": "stale_checkpoint",
+      "label": "检查点哈希过期",
+      "detect": "检查点记录的证据哈希与当前文件不一致",
+      "strategy": "restore_evidence_then_recheckpoint",
+      "repair": "恢复被篡改证据到检查点基线，再重建检查点",
+      "automatic": true
+    },
+    {
+      "id": "invalid_handoff",
+      "label": "交接字段不完整",
+      "detect": "handoff 缺少 decision/evidence/changed_files/risks/next_action",
+      "strategy": "fill_next_action",
+      "repair": "根据任务图后继节点补齐 next_action 并重新校验",
+      "automatic": true
+    },
+    {
+      "id": "broken_artifact",
+      "label": "证据文件丢失",
+      "detect": "检查点引用的证据文件不存在",
+      "strategy": "restore_from_backup",
+      "repair": "从故障注入前的备份恢复证据并重建检查点",
+      "automatic": true
+    },
+    {
+      "id": "merge_conflict",
+      "label": "工作区合并冲突",
+      "detect": "两个工作区修改同一基线文件，目标哈希已变化",
+      "strategy": "union_merge",
+      "repair": "按行合并双方新增内容并记录冲突解决审计",
+      "automatic": true
+    },
+    {
+      "id": "sandbox_timeout",
+      "label": "沙箱瞬时超时",
+      "detect": "脚本在短超时内未完成，但无越权行为",
+      "strategy": "retry_with_longer_timeout",
+      "repair": "在策略上限内提高超时重试一次",
+      "automatic": true
+    },
+    {
+      "id": "model_unavailable",
+      "label": "主模型不可用",
+      "detect": "模型健康失败达到阈值",
+      "strategy": "dynamic_fallback",
+      "repair": "按静态 fallback 链选择可用模型；关键角色低档需审批",
+      "automatic": true
+    },
+    {
+      "id": "context_miss",
+      "label": "关键上下文漏检",
+      "detect": "节点上下文缺少该阶段强制关键文件",
+      "strategy": "inject_mandatory_context",
+      "repair": "补入强制关键文件并重新核对漏检数为 0",
+      "automatic": true
+    },
+    {
+      "id": "duplicate_task",
+      "label": "重复任务",
+      "detect": "任务标题、目标、范围与交付物高度重叠",
+      "strategy": "merge_duplicate",
+      "repair": "保留 canonical 任务，合并交付物与 agent，重复任务标记 cancelled",
+      "automatic": true
+    }
+  ],
+  "escalation": {
+    "unresolved_after_attempts": "block_and_escalate",
+    "human_required": [
+      "security_gate",
+      "permission_change",
+      "budget_top_up",
+      "production_release",
+      "scope_expansion"
+    ]
+  },
+  "rules": [
+    "自动修复不能扩大任务范围",
+    "自动修复不能授予新权限",
+    "自动修复不能绕过安全门禁或人工审批",
+    "自动修复必须保留 before/after 证据",
+    "恢复失败后必须 escalated，不得伪装成功"
+  ]
+}

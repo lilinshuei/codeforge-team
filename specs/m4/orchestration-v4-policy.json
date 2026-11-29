@@ -1,0 +1,74 @@
+{
+  "schema": "codeforge.orchestration-v4-policy/v1",
+  "version": "1.1.0",
+  "milestone": "M4",
+  "work_packages": ["CF4-WP1", "CF4-WP2", "CF4-WP3", "CF4-WP4", "CF4-WP5", "CF4-WP6"],
+  "decision": {
+    "types": ["choice", "score", "noul"],
+    "low_confidence": 0.75,
+    "high_risk_noul": 0.5,
+    "score_range": [0, 1]
+  },
+  "security_routing": {
+    "sensitivity_rank": { "public": 0, "internal": 1, "sensitive": 2, "restricted": 3 },
+    "provider_policy": {
+      "public": ["any"],
+      "internal": ["vetted"],
+      "sensitive": ["vetted", "first-party"],
+      "restricted": ["first-party"]
+    },
+    "cost_model": {
+      "include_context_rebuild": true,
+      "default_input_tokens": 2000,
+      "default_output_tokens": 500
+    }
+  },
+  "workspace_leases": {
+    "default_ttl_ms": 300000,
+    "read_read_compatible": true,
+    "write_conflicts_with_read": true
+  },
+  "merge_queue": {
+    "neutral_role": "release-gatekeeper",
+    "required_approver_roles": ["quality-security-lead", "release-gatekeeper"],
+    "require_tests_passed": true
+  },
+  "role_lifecycle": {
+    "initial_state": "proposed",
+    "states": ["proposed", "trial", "active", "constrained", "retired"],
+    "transitions": {
+      "proposed": ["trial", "retired"],
+      "trial": ["active", "constrained", "retired"],
+      "active": ["constrained", "retired"],
+      "constrained": ["active", "retired"],
+      "retired": []
+    },
+    "require_evidence": true,
+    "require_approver": true
+  },
+  "dynamic_cells": {
+    "min_size": 4,
+    "max_size": 12,
+    "tier_sizes": {
+      "lite": 4,
+      "standard": 8,
+      "full": 12
+    },
+    "eligible_states": ["trial", "active"],
+    "required_lead": "codeforge-team-lead",
+    "group_leads": {
+      "product-planning": "product-planning-lead",
+      "engineering": "engineering-lead",
+      "quality-security": "quality-security-lead",
+      "experience-delivery": "experience-delivery-lead"
+    },
+    "risk_roles": {
+      "security": ["security-code-auditor"],
+      "tests": ["qa-engineer"],
+      "release": ["release-gatekeeper"],
+      "ui": ["ui-implementation-engineer"],
+      "data": ["database-engineer"],
+      "docs": ["technical-writer"]
+    }
+  }
+}

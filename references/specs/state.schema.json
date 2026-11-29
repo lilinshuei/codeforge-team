@@ -1,0 +1,233 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codeforge.local/schemas/state.v2.json",
+  "title": "CodeForge State v2",
+  "description": "任务、节点、检查点、决策与预算的可恢复状态。异常退出后应能据此续跑。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "project_id",
+    "task_id",
+    "graph_id",
+    "graph_version",
+    "status",
+    "current_phase",
+    "nodes",
+    "checkpoints",
+    "decisions",
+    "artifacts",
+    "budgets",
+    "resume",
+    "updated_at"
+  ],
+  "properties": {
+    "schema": { "const": "codeforge.state/v2" },
+    "project_id": { "type": "string", "minLength": 1 },
+    "task_id": { "type": "string", "pattern": "^CF-\\d{4}-\\d{3}$" },
+    "graph_id": { "type": "string", "minLength": 3 },
+    "graph_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "status": {
+      "enum": ["pending", "running", "paused", "blocked", "done", "failed", "cancelled"]
+    },
+    "current_phase": {
+      "enum": ["intake", "plan", "build", "gate", "deliver", "review"]
+    },
+    "nodes": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/nodeState" }
+    },
+    "checkpoints": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/checkpoint" }
+    },
+    "decisions": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/decision" }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/artifact" }
+    },
+    "budgets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["max_minutes", "used_minutes", "max_tokens", "used_tokens"],
+      "properties": {
+        "max_minutes": { "type": "integer", "minimum": 1 },
+        "used_minutes": { "type": "integer", "minimum": 0 },
+        "max_tokens": { "type": "integer", "minimum": 1 },
+        "used_tokens": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "token_budget": { "$ref": "#/$defs/tokenBudget" },
+    "resume": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["safe_to_resume", "next_nodes"],
+      "properties": {
+        "safe_to_resume": { "type": "boolean" },
+        "next_nodes": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        }
+      }
+    },
+    "updated_at": { "type": "string", "format": "date-time" }
+  },
+  "$defs": {
+    "nodeState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "node_id",
+        "status",
+        "agent_id",
+        "attempts",
+        "started_at",
+        "ended_at",
+        "checkpoint_path",
+        "artifacts",
+        "error"
+      ],
+      "properties": {
+        "node_id": { "type": "string", "minLength": 1 },
+        "status": {
+          "enum": [
+            "pending",
+            "ready",
+            "running",
+            "blocked",
+            "done",
+            "failed",
+            "skipped",
+            "cancelled"
+          ]
+        },
+        "agent_id": { "type": ["string", "null"] },
+        "attempts": { "type": "integer", "minimum": 0 },
+        "started_at": { "type": ["string", "null"], "format": "date-time" },
+        "ended_at": { "type": ["string", "null"], "format": "date-time" },
+        "checkpoint_path": { "type": ["string", "null"] },
+        "artifacts": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "error": { "type": ["string", "null"] },
+        "tokens_used": { "type": "integer", "minimum": 0 },
+        "handoff": { "$ref": "#/$defs/handoff" },
+        "workspace": { "type": "string" },
+        "context_files": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        },
+        "memory_hits": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        },
+        "sandbox_runs": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "checkpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "created_at", "path", "reason", "nodes_done"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "created_at": { "type": "string", "format": "date-time" },
+        "path": { "type": "string", "minLength": 1 },
+        "reason": { "type": "string", "minLength": 2 },
+        "nodes_done": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        }
+      }
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "at", "by", "decision", "reason"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "at": { "type": "string", "format": "date-time" },
+        "by": { "type": "string", "minLength": 1 },
+        "decision": { "type": "string", "minLength": 2 },
+        "reason": { "type": "string", "minLength": 2 }
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "kind", "sha256"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "kind": { "type": "string", "minLength": 2 },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      }
+    },
+    "tokenBudget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["total", "used_total", "by_stage", "status", "warnings"],
+      "properties": {
+        "total": { "type": "integer", "minimum": 1000 },
+        "used_total": { "type": "integer", "minimum": 0 },
+        "by_stage": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["plan", "build", "gate", "review", "deliver"],
+          "properties": {
+            "plan": { "$ref": "#/$defs/stageBudget" },
+            "build": { "$ref": "#/$defs/stageBudget" },
+            "gate": { "$ref": "#/$defs/stageBudget" },
+            "review": { "$ref": "#/$defs/stageBudget" },
+            "deliver": { "$ref": "#/$defs/stageBudget" }
+          }
+        },
+        "status": { "enum": ["ok", "warning", "critical", "exhausted"] },
+        "warnings": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "stageBudget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["limit", "used"],
+      "properties": {
+        "limit": { "type": "integer", "minimum": 0 },
+        "used": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "handoff": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "node_id",
+        "role_id",
+        "decision",
+        "evidence",
+        "changed_files",
+        "risks",
+        "next_action"
+      ],
+      "properties": {
+        "schema": { "const": "codeforge.handoff/v1" },
+        "node_id": { "type": "string", "minLength": 1 },
+        "role_id": { "type": "string", "minLength": 2 },
+        "decision": { "type": "string", "minLength": 2 },
+        "evidence": { "type": "array", "items": { "type": "string" } },
+        "changed_files": { "type": "array", "items": { "type": "string" } },
+        "risks": { "type": "array", "items": { "type": "string" } },
+        "next_action": { "type": "string", "minLength": 2 },
+        "tokens_used": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

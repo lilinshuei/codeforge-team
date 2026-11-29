@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Sandbox test run tool",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["script", "timeout_ms"],
+  "properties": {
+    "script": { "type": "string", "minLength": 1 },
+    "timeout_ms": { "type": "integer", "minimum": 100, "maximum": 120000 },
+    "expected_exit_code": { "type": "integer", "minimum": 0, "maximum": 255 }
+  }
+}

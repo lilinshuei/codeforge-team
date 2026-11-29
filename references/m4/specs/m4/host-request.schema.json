@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codeforge.local/schemas/m4/host-request.v1.json",
+  "title": "CodeForge Host Request v1",
+  "description": "M4 宿主执行请求。permissions 是任务卡投影，tools 是本次实际请求执行的工具；二者都必须通过权限矩阵。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "request_id",
+    "trace_id",
+    "task_id",
+    "node_id",
+    "role_id",
+    "stage",
+    "objective",
+    "inputs",
+    "constraints",
+    "deliverable",
+    "acceptance",
+    "permissions",
+    "approval",
+    "tools",
+    "model_requested",
+    "timeout_ms",
+    "adapter",
+    "created_at"
+  ],
+  "properties": {
+    "schema": { "const": "codeforge.host-request/v1" },
+    "request_id": { "type": "string", "pattern": "^req-[A-Za-z0-9][A-Za-z0-9._-]{7,127}$" },
+    "trace_id": { "type": "string", "pattern": "^tr-[A-Za-z0-9][A-Za-z0-9._-]{7,127}$" },
+    "task_id": { "type": "string", "pattern": "^CF-\\d{4}-\\d{3}$" },
+    "node_id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$" },
+    "role_id": { "type": "string", "minLength": 2, "maxLength": 80 },
+    "stage": { "enum": ["plan", "build", "gate", "deliver", "review"] },
+    "objective": { "type": "string", "minLength": 2, "maxLength": 4000 },
+    "inputs": { "type": "array", "items": { "type": "string", "minLength": 1 }, "maxItems": 200 },
+    "constraints": { "type": "array", "items": { "type": "string", "minLength": 1 }, "maxItems": 200 },
+    "deliverable": { "type": "string", "minLength": 2, "maxLength": 4000 },
+    "acceptance": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1, "maxItems": 200 },
+    "permissions": { "$ref": "#/$defs/permissions" },
+    "approval": { "$ref": "#/$defs/approval" },
+    "tools": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true, "maxItems": 100 },
+    "model_requested": { "type": ["string", "null"], "maxLength": 120 },
+    "timeout_ms": { "type": "integer", "minimum": 1, "maximum": 300000 },
+    "adapter": { "enum": ["evidence-import", "command"] },
+    "created_at": { "type": "string", "format": "date-time" }
+  },
+  "$defs": {
+    "permissions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["allowed", "denied", "requires_approval"],
+      "properties": {
+        "allowed": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "denied": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "requires_approval": { "type": "array", "items": { "type": "string" }, "uniqueItems": true }
+      }
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required", "status", "approved_by", "approved_at", "comments"],
+      "properties": {
+        "required": { "type": "boolean" },
+        "status": { "enum": ["not_required", "pending", "approved", "rejected"] },
+        "approved_by": { "type": ["string", "null"], "maxLength": 200 },
+        "approved_at": { "type": ["string", "null"], "format": "date-time" },
+        "comments": { "type": ["string", "null"], "maxLength": 2000 }
+      }
+    }
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codeforge.local/specs/m4/release-evidence.schema.json",
+  "title": "CodeForge M4 release evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "task_id", "security", "accessibility", "tests", "approvals"],
+  "properties": {
+    "schema": { "const": "codeforge.release-evidence/v1" },
+    "task_id": { "type": "string", "minLength": 1 },
+    "security": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["penetration", "dependency_audit", "permission_audit", "secret_scan"],
+      "properties": {
+        "penetration": { "$ref": "#/$defs/statusEvidenceWithCount" },
+        "dependency_audit": { "$ref": "#/$defs/statusEvidenceWithCount" },
+        "permission_audit": { "$ref": "#/$defs/statusEvidenceWithCount" },
+        "secret_scan": { "$ref": "#/$defs/statusEvidenceWithCount" }
+      }
+    },
+    "accessibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "standard", "evidence", "sha256", "devices"],
+      "properties": {
+        "status": { "enum": ["pass", "fail", "not-run"] },
+        "standard": { "type": "string" },
+        "evidence": { "$ref": "#/$defs/evidencePath" },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "devices": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "status", "evidence", "sha256"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "status": { "enum": ["pass", "fail", "not-run"] },
+              "evidence": { "$ref": "#/$defs/evidencePath" },
+              "sha256": { "$ref": "#/$defs/sha256" }
+            }
+          }
+        }
+      }
+    },
+    "tests": { "$ref": "#/$defs/statusEvidence" },
+    "approvals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["security", "deliver"],
+      "properties": {
+        "security": { "$ref": "#/$defs/approval" },
+        "deliver": { "$ref": "#/$defs/approval" }
+      }
+    }
+  },
+  "$defs": {
+    "evidencePath": { "type": "string", "minLength": 1, "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+" },
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "statusEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "evidence", "sha256"],
+      "properties": {
+        "status": { "enum": ["pass", "fail", "not-run"] },
+        "evidence": { "$ref": "#/$defs/evidencePath" },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "statusEvidenceWithCount": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "evidence", "sha256"],
+      "properties": {
+        "status": { "enum": ["pass", "fail", "not-run"] },
+        "evidence": { "$ref": "#/$defs/evidencePath" },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "high_severity": { "type": "integer", "minimum": 0 },
+        "critical_vulnerabilities": { "type": "integer", "minimum": 0 },
+        "high_risk_direct_allow": { "type": "integer", "minimum": 0 },
+        "findings": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "approver", "decided_at", "evidence", "sha256"],
+      "properties": {
+        "status": { "enum": ["approved", "pending", "rejected"] },
+        "approver": { "type": "string", "minLength": 1 },
+        "decided_at": { "type": "string", "format": "date-time" },
+        "evidence": { "$ref": "#/$defs/evidencePath" },
+        "sha256": { "$ref": "#/$defs/sha256" }
+      }
+    }
+  }
+}

@@ -2,20 +2,22 @@
 
 <img src="assets/banner.svg" alt="CodeForge Team — 40-agent software delivery team" width="100%">
 
-# CodeForge Team
+# CodeForge Team 3.0
 
 **One sentence in. A 40-person software delivery team out.**
 
-From requirement to launch, four groups move together: Product Planning, Engineering, Quality & Security, Experience & Delivery.
+From requirement to launch, four groups move together: Product Planning, Engineering, Quality & Security, Experience & Delivery. Version 3.0 adds M0–M4 specifications, a context engine, local runtime tools and a 4.0 orchestration candidate.
 
 [![License](https://img.shields.io/badge/license-MIT-2ea44f?style=flat-square)](LICENSE)
+[![Version](https://img.shields.io/badge/version-3.0.0-6f42c1?style=flat-square)](CHANGELOG.md)
 [![npm](https://img.shields.io/npm/v/codeforge-team?style=flat-square)](https://www.npmjs.com/package/codeforge-team)
 [![Agents](https://img.shields.io/badge/agents-40-6f42c1?style=flat-square)](references/team.json)
 [![Skill](https://img.shields.io/badge/format-SKILL.md-0969da?style=flat-square)](SKILL.md)
 [![dsh-plugin](https://img.shields.io/badge/topic-dsh--plugin-1f6feb?style=flat-square)](https://github.com/topics/dsh-plugin)
 [![No Dependencies](https://img.shields.io/badge/dependencies-0-lightgrey?style=flat-square)](#repository-layout)
+[![Runtime status](https://img.shields.io/badge/runtime_ready-0-lightgrey?style=flat-square)](#runtime-status--limits)
 
-[30-second setup](#30-second-setup) · [Roster](#roster) · [How it works](#how-it-works) · [简体中文](README.zh-CN.md)
+[30-second setup](#30-second-setup) · [What's new](#whats-new-in-30) · [Roster](#roster) · [How it works](#how-it-works) · [Compatibility](docs/COMPATIBILITY.md) · [简体中文](README.zh-CN.md)
 
 </div>
 
@@ -41,23 +43,21 @@ It is not another model and not a toolset. It is a portable **delivery protocol*
 
 ### 1. Install
 
-**Option A: from npm (recommended — one command, works right now)**
-
-```powershell
-dsh plugin --profile web add codeforge-team
-```
-
-In the DSH desktop "Add plugin" dialog, enter only the package name `codeforge-team` — do not paste the whole command.
-
-The package is published to the npm registry: shortest command, no GitHub access required. Use `--profile desktop` for the desktop app; restart DSH after installing.
-
-**Option B: from GitHub**
+**Option A: from GitHub (recommended for 3.0)**
 
 ```powershell
 dsh plugin --profile web add github:lilinshuei/codeforge-team
 ```
 
-Use this to track the latest commit, or when npm is slow.
+Use `--profile desktop` for the desktop app; restart DSH after installing. This installs the current 3.0 source from `main`.
+
+**Option B: npm registry**
+
+```powershell
+dsh plugin --profile web add codeforge-team
+```
+
+The registry currently serves **1.0.2**. Version 3.0 has not been published to npm yet, so use the GitHub command above if you want the new runtime specs and tools. In the DSH desktop "Add plugin" dialog, enter only the package name, never the whole command.
 
 **Option C: copy the skill manually**
 
@@ -77,7 +77,7 @@ New-Item -ItemType Directory -Force "$HOME\.dsh\skills" | Out-Null
 Copy-Item -Recurse -Force .\codeforge-team "$HOME\.dsh\skills\"
 ```
 
-The final path should be `~/.dsh/skills/codeforge-team/SKILL.md`. For a single project, use `<project>/.dsh/skills/codeforge-team/`.
+The final path should be `~/.dsh/skills/codeforge-team/SKILL.md`. For a single project, use `<project>/.dsh/skills/codeforge-team/`. Qoder users can copy the same directory to `~/.qoder-cn/skills/codeforge-team`.
 
 ### 2. Self-check
 
@@ -103,6 +103,18 @@ You do not pick a tier. The lead scores the task, broadcasts the formation, and 
 [Waves] plan: Product 4 → build: Engineering 5 → gate: Quality 2
 [Escalation] ≥3 parallel groups or production risk auto-upgrades; say "full mode" to go all-in now
 ```
+
+## What's new in 3.0
+
+Version 3.0 keeps the 40-person protocol and adds the technical foundation around it:
+
+- **M0–M3 runtime source** — registry versions, task graphs, orchestrator, scheduler, permission gate, sandbox policy, read-only memory, checkpoints, token budget, quality gates, auto-repair experiments, evaluator, dedupe and ROI ledger.
+- **M4 specifications** — host request/response contracts, context packs, organization memory, release evidence, registry runtime and tool schemas. M1 and M4 specs are versioned independently under `references/specs/` and `references/m4/`.
+- **3.0 context engine** — builds a Context Pack with source SHA-256, sensitivity, TTL, visibility and mandatory files. It fails closed when a required file is missing, stale, unauthorized or over budget.
+- **4.0 orchestration candidate** — decision ledger, security router, workspace leases, merge queue, role lifecycle and dynamic cells. These modules plan and audit; they do not launch 40 processes.
+- **Sanitized public source** — no publisher email, local absolute paths, runtime state or generated release archives. The skill mirror and runtime root are kept in sync.
+
+The runtime is intentionally marked `runtime_ready=0`: it is a local technical skeleton with synthetic evidence, not a production multi-agent orchestrator. See [runtime status & limits](#runtime-status--limits).
 
 ## Roster
 
@@ -205,37 +217,73 @@ Delivery must include: artifact paths, an evidence list, item-by-item acceptance
 
 ```text
 codeforge-team/
-├── SKILL.md                    # entry: when to use, how to score, how to dispatch
-├── references/
-│   ├── team.json               # single source of truth: org, stages, 40 roles, policies
-│   ├── ONBOARDING.md           # 30-second setup and common misunderstandings
+├── SKILL.md                    # skill entry: when to use, how to score, how to dispatch
+├── team.json                   # canonical runtime source of truth
+├── ONBOARDING.md               # 30-second setup and common misunderstandings
+├── agents/                     # 40 canonical runtime role prompts
+├── protocol/                   # canonical runtime protocol
+├── specs/                      # M1/M4 schemas, policies and context indexes
+├── tools/                      # local runtime, validation, context and governance tools
+├── references/                 # self-contained skill mirror
+│   ├── team.json
+│   ├── agents/
 │   ├── protocol/
-│   │   ├── ORCHESTRATION.md    # chain of command, six stages, task cards, bundles
-│   │   ├── INTAKE.md           # six-dimension scoring, coverage, escalation
-│   │   ├── HANDOFF.md          # handoff and send-back formats
-│   │   └── RUNTIME-MODES.md    # native / skill-driven / role-play
-│   └── agents/                 # 40 role prompts
+│   ├── specs/
+│   └── m4/
+├── lib/index.js                # DSH plugin adapter (zero dependencies)
+├── cordis.patch.yml            # DSH mount declaration
 ├── docs/
-│   ├── INSTALL.md              # install and uninstall per host
-│   └── ARCHITECTURE.md         # organization design and protocol
-├── examples/
-│   └── demo.md                 # one complete delivery walkthrough
+│   ├── INSTALL.md
+│   ├── ARCHITECTURE.md
+│   ├── COMPATIBILITY.md
+│   └── COMPATIBILITY.zh-CN.md
+├── examples/demo.md
 └── .github/workflows/validate.yml
 ```
 
+The runtime root and the `references/` skill mirror deliberately contain matching copies of `team.json`, `agents/`, `protocol/` and `ONBOARDING.md`. CI checks that they do not drift.
+
 ## Compatibility
 
-This repo is a **skill (instruction layer)**, not a runtime plugin: it registers no tools, does not modify the host, and makes no network calls.
+CodeForge 3.0 runs in four modes: bundled adapter, manual native subagents, instruction-only, and prompt-only role-play.
 
-| Host | Mode | Where to put it |
+| Level | Hosts | What you get |
 |---|---|---|
-| DeepSeek Harness | Skill-driven / native sub-agents | `~/.dsh/skills/` or `<project>/.dsh/skills/` |
-| Qoder | Skill + Agent tool | the host's user or project skill directory |
-| Claude Code | Skill + Task subagents | the host's skill directory |
-| Codex CLI | subagents / role-play | the host's agents directory, or read `SKILL.md` directly |
-| Any Markdown-capable model | single-model role-play | feed `SKILL.md` plus `references/` |
+| **Bundled adapter** | DeepSeek Harness, Qoder, WorkBuddy, Claude Code, Codex CLI | Direct install path, or adapter source included in this repo |
+| **Manual native** | ZCode, OpenCode, Kimi Code, Kiro, Google Antigravity, Grok Build, MiniMax Code | Host supports custom agents/subagents; import the Markdown definitions manually |
+| **Instruction-only** | Gemini CLI | Can follow the protocol; native subagents depend on the client version |
+| **Prompt-only** | Grok chat, Doubao, any Markdown-capable model | Sequential role-play; no tool execution or real parallelism |
 
-Hosts without native sub-agents degrade to sequential role-play. Stages, gates and evidence requirements still apply; the team does not pretend to run in parallel.
+MiniMax Coding Plan is a model plan, not a host; use it through MiniMax Code or a compatible client. Grok Build and the Grok chat bot are also different products: only the former is a coding-agent host.
+
+Prebuilt adapter archives are not shipped in this source release. WorkBuddy, Claude Code and Codex adapter source is included, but `tools/build.mjs` is a maintainer path that expects historical `dist/` archives; the Skill and runtime source work without them.
+
+See the full matrix, setup notes and official references in [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) ([中文](docs/COMPATIBILITY.zh-CN.md)).
+
+## Runtime tools
+
+Run these from the repository root:
+
+```bash
+node tools/validate-source.mjs
+node tools/qoder-runtime.mjs status
+node tools/qoder-runtime.mjs summary --root state/qoder
+node tools/qoder-runtime.mjs search --query backend
+node tools/qoder-runtime.mjs context
+node tools/qoder-runtime.mjs evidence-import
+```
+
+`state/` is generated locally and is not shipped. `evidence-import` accepts request/response evidence exported by the operator; it does not pretend that a local command is host execution.
+
+## Runtime status & limits
+
+- `runtime_ready=0`.
+- Pilot evidence is synthetic or locally generated, not real LLM multi-agent business delivery.
+- The sandbox is a policy/allowlist layer, not OS-level isolation.
+- Dynamic routing uses local health data, not verified provider API health.
+- Host usage stays `unavailable` / `null` when the host does not provide it.
+- No mode guarantees 40 concurrent agents; concurrency is bounded by the host and account.
+- The WorkBuddy adapter requires `CODEFORGE_WORKBUDDY_SRC`; client import smoke testing is still pending.
 
 ## FAQ
 
@@ -250,6 +298,12 @@ No. It uses the model and tools the host already has.
 
 **Why the `dsh-plugin` topic?**
 So it can be found in the DeepSeek Harness ecosystem. Strictly speaking it is a skill, not a plugin; if your marketplace only accepts `apply(ctx)` plugins, install it as a skill instead.
+
+**Is version 3.0 on npm?**
+Not yet. The registry currently serves 1.0.2. Install 3.0 from GitHub with `dsh plugin --profile web add github:lilinshuei/codeforge-team`, or clone the repo.
+
+**Is the runtime production-ready?**
+No. `runtime_ready=0`. The tools are a local technical skeleton with synthetic evidence and policy-level sandboxing; they do not provide OS isolation or verified LLM billing.
 
 **Can I make it a 20-person team, or add my own roles?**
 Yes. Edit `references/team.json` and add `references/agents/<id>.md`; keep `id`, `reports_to` and `group` consistent. CI checks consistency.

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Quality gate tool",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["task_id", "gate"],
+  "properties": {
+    "task_id": { "type": "string", "minLength": 1 },
+    "gate": { "enum": ["plan", "build", "test", "security", "deliver"] },
+    "evidence": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+  }
+}

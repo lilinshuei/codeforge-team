@@ -1,0 +1,219 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://codeforge.local/schemas/agent-registry.v2.json",
+  "title": "CodeForge Agent Registry v2",
+  "description": "M4 的 40/40 draft Spec 运行时投影；runtime_ready 仍为 0，不代表真实运行。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "registry_version",
+    "generated_at",
+    "source_team_json",
+    "agents",
+    "summary"
+  ],
+  "properties": {
+    "schema": {
+      "const": "codeforge.agent-registry/v2"
+    },
+    "registry_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source_team_json": {
+      "type": "string"
+    },
+    "agents": {
+      "type": "array",
+      "minItems": 40,
+      "items": {
+        "$ref": "#/$defs/entry"
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total",
+        "spec_draft",
+        "spec_active",
+        "spec_pending",
+        "runtime_ready",
+        "by_group"
+      ],
+      "properties": {
+        "total": {
+          "type": "integer",
+          "minimum": 40
+        },
+        "spec_draft": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "spec_active": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "spec_pending": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "runtime_ready": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "by_group": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name_zh",
+        "name_en",
+        "profession_zh",
+        "group",
+        "reports_to",
+        "role",
+        "spec_path",
+        "spec_status",
+        "runtime_ready",
+        "health",
+        "current_task",
+        "concurrency_allowed",
+        "max_concurrent",
+        "model_primary",
+        "permission_profile",
+        "workspace_mode",
+        "memory_scope",
+        "last_heartbeat",
+        "next_action"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "name_zh": {
+          "type": "string"
+        },
+        "name_en": {
+          "type": "string"
+        },
+        "profession_zh": {
+          "type": "string"
+        },
+        "group": {
+          "enum": [
+            "executive",
+            "product-planning",
+            "engineering",
+            "quality-security",
+            "experience-delivery"
+          ]
+        },
+        "reports_to": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "role": {
+          "enum": [
+            "lead",
+            "member"
+          ]
+        },
+        "spec_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "spec_status": {
+          "enum": [
+            "pending",
+            "draft",
+            "active",
+            "deprecated"
+          ]
+        },
+        "runtime_ready": {
+          "type": "boolean"
+        },
+        "health": {
+          "enum": [
+            "healthy",
+            "degraded",
+            "offline",
+            "unknown"
+          ]
+        },
+        "current_task": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "concurrency_allowed": {
+          "type": "boolean"
+        },
+        "max_concurrent": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "model_primary": {
+          "enum": [
+            "reasoning",
+            "coding",
+            "high-accuracy",
+            "fast",
+            "multimodal"
+          ]
+        },
+        "permission_profile": {
+          "type": "string"
+        },
+        "workspace_mode": {
+          "enum": [
+            "none",
+            "readonly",
+            "docs",
+            "worktree",
+            "worktree-readonly",
+            "sandbox"
+          ]
+        },
+        "memory_scope": {
+          "type": "string"
+        },
+        "last_heartbeat": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "next_action": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
